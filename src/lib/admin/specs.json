@@ -1,0 +1,6468 @@
+{
+ "dashboard": {
+  "pageTitle": "Dashboard",
+  "h1": "Dashboard"
+ },
+ "category/create": {
+  "pageTitle": "Category Create",
+  "h1": "Add New Category",
+  "formAttrs": {},
+  "layout": [
+   {
+    "t": "field",
+    "name": "name",
+    "label": "Name",
+    "req": true,
+    "type": "text",
+    "cls": "form-control",
+    "ph": "Enter category name",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "row",
+    "cls": "row",
+    "cols": [
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "sort_order",
+        "label": "Display Order",
+        "req": false,
+        "type": "number",
+        "min": "0",
+        "cls": "form-control",
+        "help": "Lower number appears first",
+        "wrap": "mb-3"
+       }
+      ]
+     },
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "is_active",
+        "label": "Status",
+        "req": false,
+        "type": "switch",
+        "switchLabel": "Active",
+        "defaultOn": true,
+        "id": "isActive",
+        "wrap": "mb-3"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "hr",
+    "cls": "my-4"
+   },
+   {
+    "t": "buttons",
+    "cls": "d-flex gap-2",
+    "submit": "Save Category",
+    "cancel": "Cancel",
+    "submitStyle": null
+   }
+  ]
+ },
+ "category/edit": {
+  "pageTitle": "Category Edit",
+  "h1": "Edit Category",
+  "formAttrs": {},
+  "layout": [
+   {
+    "t": "field",
+    "name": "name",
+    "label": "Name",
+    "req": true,
+    "type": "text",
+    "cls": "form-control",
+    "ph": "Enter category name",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "row",
+    "cls": "row",
+    "cols": [
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "sort_order",
+        "label": "Display Order",
+        "req": false,
+        "type": "number",
+        "min": "0",
+        "cls": "form-control",
+        "help": "Lower number appears first",
+        "wrap": "mb-3"
+       }
+      ]
+     },
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "is_active",
+        "label": "Status",
+        "req": false,
+        "type": "switch",
+        "switchLabel": "Active",
+        "defaultOn": false,
+        "id": "isActive",
+        "wrap": "mb-3"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "hr",
+    "cls": "my-4"
+   },
+   {
+    "t": "buttons",
+    "cls": "d-flex gap-2",
+    "submit": "Save Changes",
+    "cancel": null,
+    "submitStyle": null
+   }
+  ]
+ },
+ "category/index": {
+  "pageTitle": "Category List",
+  "h1": "Categories",
+  "head": {
+   "cls": "d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-4 gap-3",
+   "h1cls": "fs-3 fw-bold text-dark m-0",
+   "back": null
+  },
+  "formAttrs": {},
+  "layout": [
+   {
+    "t": "buttons",
+    "cls": null,
+    "submit": "",
+    "cancel": null,
+    "submitStyle": null
+   }
+  ],
+  "list": {
+   "cardTitle": "All Categories",
+   "addText": "Add Category",
+   "ths": [
+    {
+     "html": "SL No.",
+     "cls": "fw-bold text-dark",
+     "style": "width: 60px;"
+    },
+    {
+     "html": "Name",
+     "cls": "fw-bold text-dark",
+     "style": null
+    },
+    {
+     "html": "Order",
+     "cls": "fw-bold text-dark",
+     "style": "width: 70px;"
+    },
+    {
+     "html": "Status",
+     "cls": "fw-bold text-dark",
+     "style": "width: 90px;"
+    },
+    {
+     "html": "Actions",
+     "cls": "fw-bold text-dark",
+     "style": "width: 100px;"
+    }
+   ],
+   "tableCls": "table table-bordered mb-0",
+   "theadCls": "table-light",
+   "emptyAttrs": "colspan=\"5\" class=\"text-center text-muted py-4\"",
+   "empty": "No categories found",
+   "footer": true
+  }
+ },
+ "contact-us/banner-edit": {
+  "pageTitle": "CTA Update",
+  "h1": "Edit Banner",
+  "tips": "<div class=\"row g-3\">\n<div class=\"col-12\">\n<h6 class=\"alert-heading mb-2\">\n[[fa:lightbulb]] Tips for Creating Banner\n                    </h6>\n</div>\n<div class=\"col-md-6\">\n<ul class=\"list-unstyled\">\n<li class=\"mb-2\"><strong>Title:</strong> Keep it short and catchy</li>\n</ul>\n</div>\n<div class=\"col-md-6\">\n<ul class=\"list-unstyled\">\n<li class=\"mb-2\"><strong>Banner Image Size:</strong> Use 1450x600px for best results</li>\n</ul>\n</div>\n</div>",
+  "tipsCls": "alert alert-info alert-dismissible fade show mb-4",
+  "formAttrs": {
+   "autocomplete": "off"
+  },
+  "layout": [
+   {
+    "t": "field",
+    "name": "title",
+    "label": "Title",
+    "req": false,
+    "type": "text",
+    "cls": "form-control",
+    "ph": "Enter banner title",
+    "ac": "off",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "field",
+    "name": "image",
+    "label": "Banner Image",
+    "req": true,
+    "type": "image",
+    "accept": "image/*",
+    "variant": "edit",
+    "current": true,
+    "dropText": "Drag and drop your image here or click to browse",
+    "id": "imageInput1",
+    "ac": "off",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "hr",
+    "cls": "my-4"
+   },
+   {
+    "t": "buttons",
+    "cls": "d-flex gap-2 flex-wrap",
+    "submit": "Save Changes",
+    "cancel": null,
+    "submitStyle": null
+   }
+  ]
+ },
+ "contact-us/faq-create": {
+  "pageTitle": "FAQ Create",
+  "h1": "Add New FAQ",
+  "formAttrs": {},
+  "layout": [
+   {
+    "t": "field",
+    "name": "question",
+    "label": "Question",
+    "req": true,
+    "type": "text",
+    "cls": "form-control",
+    "ph": "Enter question",
+    "ac": "off",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "field",
+    "name": "answer",
+    "label": "Answer",
+    "req": true,
+    "type": "textarea",
+    "rows": 4,
+    "cls": "form-control",
+    "ph": "Full answer",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "field",
+    "name": "sort_order",
+    "label": "Display Order",
+    "req": false,
+    "type": "number",
+    "min": "0",
+    "cls": "form-control",
+    "help": "Lower number appears first",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "hr",
+    "cls": "my-4"
+   },
+   {
+    "t": "buttons",
+    "cls": "d-flex gap-2",
+    "submit": "Save Property Type",
+    "cancel": "Cancel",
+    "submitStyle": null
+   }
+  ]
+ },
+ "contact-us/faq-edit": {
+  "pageTitle": "FAQ Edit",
+  "h1": "Edit FAQ",
+  "formAttrs": {},
+  "layout": [
+   {
+    "t": "field",
+    "name": "question",
+    "label": "Question",
+    "req": true,
+    "type": "text",
+    "cls": "form-control",
+    "ph": "Enter question",
+    "ac": "off",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "field",
+    "name": "answer",
+    "label": "Answer",
+    "req": true,
+    "type": "textarea",
+    "rows": 4,
+    "cls": "form-control",
+    "ph": "Full answer",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "field",
+    "name": "sort_order",
+    "label": "Display Order",
+    "req": false,
+    "type": "number",
+    "min": "0",
+    "cls": "form-control",
+    "help": "Lower number appears first",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "hr",
+    "cls": "my-4"
+   },
+   {
+    "t": "buttons",
+    "cls": "d-flex gap-2",
+    "submit": "Save Changes",
+    "cancel": null,
+    "submitStyle": null
+   }
+  ]
+ },
+ "contact-us/faq": {
+  "pageTitle": "FAQ",
+  "h1": "FAQ",
+  "head": {
+   "cls": "d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-4 gap-3",
+   "h1cls": "fs-3 fw-bold text-dark m-0",
+   "back": null
+  },
+  "formAttrs": {},
+  "layout": [
+   {
+    "t": "buttons",
+    "cls": null,
+    "submit": "",
+    "cancel": null,
+    "submitStyle": null
+   }
+  ],
+  "list": {
+   "cardTitle": "All FAQ",
+   "addText": "Add FAQ",
+   "ths": [
+    {
+     "html": "SL No.",
+     "cls": "fw-bold text-dark",
+     "style": "width: 60px;"
+    },
+    {
+     "html": "Question",
+     "cls": "fw-bold text-dark",
+     "style": null
+    },
+    {
+     "html": "Answer",
+     "cls": "fw-bold text-dark",
+     "style": null
+    },
+    {
+     "html": "Order",
+     "cls": "fw-bold text-dark",
+     "style": "width: 70px;"
+    },
+    {
+     "html": "Actions",
+     "cls": "fw-bold text-dark",
+     "style": "width: 100px;"
+    }
+   ],
+   "tableCls": "table table-bordered mb-0",
+   "theadCls": "table-light",
+   "emptyAttrs": "colspan=\"5\" class=\"text-center text-muted py-4\"",
+   "empty": "No faqs found",
+   "footer": true
+  }
+ },
+ "amenity/create": {
+  "pageTitle": "Amenity Create",
+  "h1": "Add New Amenity",
+  "formAttrs": {},
+  "layout": [
+   {
+    "t": "field",
+    "name": "name",
+    "label": "Name",
+    "req": true,
+    "type": "text",
+    "cls": "form-control",
+    "ph": "Enter amenity name",
+    "ac": "off",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "field",
+    "name": "icon",
+    "label": "Icon",
+    "req": false,
+    "type": "text",
+    "cls": "form-control",
+    "ph": "e.g. fas fa-home",
+    "ac": "off",
+    "help": "Font Awesome class (e.g. fas fa-building, fas fa-home)",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "row",
+    "cls": "row",
+    "cols": [
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "sort_order",
+        "label": "Display Order",
+        "req": false,
+        "type": "number",
+        "min": "0",
+        "cls": "form-control",
+        "help": "Lower number appears first",
+        "wrap": "mb-3"
+       }
+      ]
+     },
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "is_active",
+        "label": "Status",
+        "req": false,
+        "type": "switch",
+        "switchLabel": "Active",
+        "defaultOn": true,
+        "id": "isActive",
+        "wrap": "mb-3"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "hr",
+    "cls": "my-4"
+   },
+   {
+    "t": "buttons",
+    "cls": "d-flex gap-2",
+    "submit": "Save Amenity",
+    "cancel": "Cancel",
+    "submitStyle": null
+   }
+  ]
+ },
+ "amenity/edit": {
+  "pageTitle": "Amenity Edit",
+  "h1": "Edit Amenity",
+  "formAttrs": {},
+  "layout": [
+   {
+    "t": "field",
+    "name": "name",
+    "label": "Name",
+    "req": true,
+    "type": "text",
+    "cls": "form-control",
+    "ph": "Enter amenity name",
+    "ac": "off",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "field",
+    "name": "icon",
+    "label": "Icon",
+    "req": false,
+    "type": "text",
+    "cls": "form-control",
+    "ph": "e.g. fas fa-home",
+    "ac": "off",
+    "help": "Font Awesome class (e.g. fas fa-building, fas fa-home)",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "row",
+    "cls": "row",
+    "cols": [
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "sort_order",
+        "label": "Display Order",
+        "req": false,
+        "type": "number",
+        "min": "0",
+        "cls": "form-control",
+        "help": "Lower number appears first",
+        "wrap": "mb-3"
+       }
+      ]
+     },
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "is_active",
+        "label": "Status",
+        "req": false,
+        "type": "switch",
+        "switchLabel": "Active",
+        "defaultOn": false,
+        "id": "isActive",
+        "wrap": "mb-3"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "hr",
+    "cls": "my-4"
+   },
+   {
+    "t": "buttons",
+    "cls": "d-flex gap-2",
+    "submit": "Save Changes",
+    "cancel": null,
+    "submitStyle": null
+   }
+  ]
+ },
+ "amenity/index": {
+  "pageTitle": "Amenity List",
+  "h1": "Amenities",
+  "head": {
+   "cls": "d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-4 gap-3",
+   "h1cls": "fs-3 fw-bold text-dark m-0",
+   "back": null
+  },
+  "formAttrs": {},
+  "layout": [
+   {
+    "t": "buttons",
+    "cls": null,
+    "submit": "",
+    "cancel": null,
+    "submitStyle": null
+   }
+  ],
+  "list": {
+   "cardTitle": "All Amenities",
+   "addText": "Add Amenity",
+   "ths": [
+    {
+     "html": "SL No.",
+     "cls": "fw-bold text-dark",
+     "style": "width: 60px;"
+    },
+    {
+     "html": "Name",
+     "cls": "fw-bold text-dark",
+     "style": null
+    },
+    {
+     "html": "Order",
+     "cls": "fw-bold text-dark",
+     "style": "width: 70px;"
+    },
+    {
+     "html": "Status",
+     "cls": "fw-bold text-dark",
+     "style": "width: 90px;"
+    },
+    {
+     "html": "Actions",
+     "cls": "fw-bold text-dark",
+     "style": "width: 100px;"
+    }
+   ],
+   "tableCls": "table table-bordered mb-0",
+   "theadCls": "table-light",
+   "emptyAttrs": "colspan=\"5\" class=\"text-center text-muted py-4\"",
+   "empty": "No amenities found",
+   "footer": true
+  }
+ },
+ "vault-re/log-index": {
+  "pageTitle": "API Log",
+  "h1": "API Log",
+  "head": {
+   "cls": "d-flex justify-content-between align-items-center mb-4",
+   "h1cls": "fs-3 fw-bold text-dark m-0",
+   "back": null
+  },
+  "list": {
+   "cardTitle": "VaultRE Sync History",
+   "ths": [
+    {
+     "html": "SL",
+     "cls": "fw-bold text-dark",
+     "style": "width:50px;"
+    },
+    {
+     "html": "Status",
+     "cls": "fw-bold text-dark",
+     "style": "width:100px;"
+    },
+    {
+     "html": "Created",
+     "cls": "fw-bold text-dark",
+     "style": "width:90px;"
+    },
+    {
+     "html": "Updated",
+     "cls": "fw-bold text-dark",
+     "style": "width:90px;"
+    },
+    {
+     "html": "Skipped",
+     "cls": "fw-bold text-dark",
+     "style": "width:90px;"
+    },
+    {
+     "html": "Images",
+     "cls": "fw-bold text-dark",
+     "style": "width:110px;"
+    },
+    {
+     "html": "Duration",
+     "cls": "fw-bold text-dark",
+     "style": "width:100px;"
+    },
+    {
+     "html": "Error",
+     "cls": "fw-bold text-dark",
+     "style": null
+    },
+    {
+     "html": "Synced At",
+     "cls": "fw-bold text-dark",
+     "style": "width:160px;"
+    }
+   ],
+   "tableCls": "table table-bordered mb-0",
+   "theadCls": "table-light",
+   "emptyAttrs": "colspan=\"9\" class=\"text-center text-muted py-4\"",
+   "empty": "No sync logs found",
+   "footer": false
+  }
+ },
+ "review/create": {
+  "pageTitle": "Review Create",
+  "h1": "Add New Review",
+  "tips": "<div class=\"row g-3\">\n<div class=\"col-12\">\n<h6 class=\"alert-heading mb-2\">\n[[fa:lightbulb]] Tips for Adding Reviews\n                    </h6>\n</div>\n<div class=\"col-md-6\">\n<ul class=\"list-unstyled\">\n<li class=\"mb-2\"><strong>Image Size:</strong> Use 460x400px for best results</li>\n</ul>\n</div>\n<div class=\"col-md-6\">\n<ul class=\"list-unstyled\">\n<li class=\"mb-2\"><strong>Review:</strong> Brief customer review summary(Max 200 character)</li>\n</ul>\n</div>\n</div>",
+  "tipsCls": "alert alert-info alert-dismissible fade show mb-4",
+  "formAttrs": {},
+  "layout": [
+   {
+    "t": "field",
+    "name": "name",
+    "label": "Customer Name",
+    "req": true,
+    "type": "text",
+    "cls": "form-control",
+    "ph": "Enter name",
+    "ac": "off",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "field",
+    "name": "designation",
+    "label": "Customer Designation",
+    "req": true,
+    "type": "text",
+    "cls": "form-control",
+    "ph": "Enter designation",
+    "ac": "off",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "field",
+    "name": "institution_name",
+    "label": "Customer Institution Name",
+    "req": false,
+    "type": "text",
+    "cls": "form-control",
+    "ph": "Enter institution name",
+    "ac": "off",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "field",
+    "name": "message",
+    "label": "Review",
+    "req": false,
+    "type": "textarea",
+    "rows": 4,
+    "cls": "form-control",
+    "ph": "Enter customer review",
+    "ac": "off",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "hr",
+    "cls": "my-4"
+   },
+   {
+    "t": "field",
+    "name": "image",
+    "label": "Customer Image",
+    "req": false,
+    "type": "image",
+    "accept": "image/*",
+    "variant": "create",
+    "current": false,
+    "dropText": "Drag and drop your image here or click to browse",
+    "id": "imageInput",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "hr",
+    "cls": "my-4"
+   },
+   {
+    "t": "buttons",
+    "cls": "d-flex gap-2",
+    "submit": "Save Review",
+    "cancel": "Cancel",
+    "submitStyle": null
+   }
+  ]
+ },
+ "review/edit": {
+  "pageTitle": "Review Update",
+  "h1": "Edit Review",
+  "tips": "<div class=\"row g-3\">\n<div class=\"col-12\">\n<h6 class=\"alert-heading mb-2\">\n[[fa:lightbulb]] Tips for Editing Reviews\n                    </h6>\n</div>\n<div class=\"col-md-6\">\n<ul class=\"list-unstyled\">\n<li class=\"mb-2\"><strong>Image Size:</strong> Use 460x400px for best results</li>\n</ul>\n</div>\n<div class=\"col-md-6\">\n<ul class=\"list-unstyled\">\n<li class=\"mb-2\"><strong>Review:</strong> Brief customer review summary(Max 200 character)</li>\n</ul>\n</div>\n</div>",
+  "tipsCls": "alert alert-info alert-dismissible fade show mb-4",
+  "formAttrs": {},
+  "layout": [
+   {
+    "t": "field",
+    "name": "name",
+    "label": "Customer Name",
+    "req": true,
+    "type": "text",
+    "cls": "form-control",
+    "ph": "Enter name",
+    "ac": "off",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "field",
+    "name": "designation",
+    "label": "Customer Designation",
+    "req": true,
+    "type": "text",
+    "cls": "form-control",
+    "ph": "Enter designation",
+    "ac": "off",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "field",
+    "name": "institution_name",
+    "label": "Customer Institution Name",
+    "req": false,
+    "type": "text",
+    "cls": "form-control",
+    "ph": "Enter institution name",
+    "ac": "off",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "field",
+    "name": "message",
+    "label": "Review",
+    "req": false,
+    "type": "textarea",
+    "rows": 4,
+    "cls": "form-control",
+    "ph": "Enter customer review",
+    "ac": "off",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "hr",
+    "cls": "my-4"
+   },
+   {
+    "t": "field",
+    "name": "image",
+    "label": "Customer Image",
+    "req": false,
+    "type": "image",
+    "accept": "image/*",
+    "variant": "create",
+    "current": true,
+    "dropText": "Drag and drop your image here or click to browse",
+    "id": "imageInput",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "hr",
+    "cls": "my-4"
+   },
+   {
+    "t": "buttons",
+    "cls": "d-flex gap-2",
+    "submit": "Save Changes",
+    "cancel": null,
+    "submitStyle": null
+   }
+  ]
+ },
+ "review/index": {
+  "pageTitle": "Slider List",
+  "h1": "Customer Reviews",
+  "head": {
+   "cls": "d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-4 gap-3",
+   "h1cls": "fs-3 fw-bold text-dark m-0",
+   "back": null
+  },
+  "formAttrs": {},
+  "layout": [
+   {
+    "t": "buttons",
+    "cls": null,
+    "submit": "",
+    "cancel": null,
+    "submitStyle": null
+   }
+  ],
+  "list": {
+   "cardTitle": "All Reviews",
+   "addText": "Add Review",
+   "ths": [
+    {
+     "html": "SL No.",
+     "cls": "fw-bold text-dark",
+     "style": "width: 60px;"
+    },
+    {
+     "html": "Name",
+     "cls": "fw-bold text-dark",
+     "style": null
+    },
+    {
+     "html": "Designation",
+     "cls": "fw-bold text-dark",
+     "style": null
+    },
+    {
+     "html": "Review",
+     "cls": "fw-bold text-dark",
+     "style": null
+    },
+    {
+     "html": "Actions",
+     "cls": "fw-bold text-dark",
+     "style": "width: 100px;"
+    }
+   ],
+   "tableCls": "table table-bordered mb-0",
+   "theadCls": "table-light",
+   "emptyAttrs": "colspan=\"5\" class=\"text-center text-muted py-4\"",
+   "empty": "No review found",
+   "footer": true
+  }
+ },
+ "property-inquiry/index": {
+  "pageTitle": "Property Inquiries",
+  "h1": "Property Inquiries",
+  "head": {
+   "cls": "d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-4 gap-3",
+   "h1cls": "fs-3 fw-bold text-dark m-0",
+   "back": null
+  },
+  "formAttrs": {},
+  "layout": [
+   {
+    "t": "buttons",
+    "cls": null,
+    "submit": "",
+    "cancel": null,
+    "submitStyle": null
+   }
+  ],
+  "list": {
+   "cardTitle": "All Inquiries",
+   "ths": [
+    {
+     "html": "SL",
+     "cls": "",
+     "style": "width: 60px;"
+    },
+    {
+     "html": "Client",
+     "cls": "",
+     "style": null
+    },
+    {
+     "html": "Property",
+     "cls": "",
+     "style": null
+    },
+    {
+     "html": "Message",
+     "cls": "",
+     "style": null
+    },
+    {
+     "html": "Status",
+     "cls": "",
+     "style": null
+    },
+    {
+     "html": "Read",
+     "cls": "",
+     "style": null
+    },
+    {
+     "html": "Submitted",
+     "cls": "",
+     "style": null
+    },
+    {
+     "html": "Actions",
+     "cls": "",
+     "style": "width: 140px;"
+    }
+   ],
+   "tableCls": "table table-bordered mb-0",
+   "theadCls": "table-light",
+   "emptyAttrs": "colspan=\"8\" class=\"text-center text-muted py-4\"",
+   "empty": "No property inquiries found",
+   "footer": true
+  }
+ },
+ "property-inquiry/show": {
+  "pageTitle": "Property Inquiry Details",
+  "h1": "Property Inquiry Details",
+  "head": {
+   "cls": "d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-4 gap-3",
+   "h1cls": "fs-3 fw-bold text-dark m-0",
+   "back": null
+  },
+  "formAttrs": {},
+  "layout": [
+   {
+    "t": "field",
+    "name": "status",
+    "label": "Status",
+    "req": false,
+    "type": "select",
+    "placeholderOption": null,
+    "cls": "form-select",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "field",
+    "name": "notes",
+    "label": "Notes",
+    "req": false,
+    "type": "textarea",
+    "rows": 4,
+    "cls": "form-control",
+    "ph": "Add notes for your team...",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "buttons",
+    "cls": null,
+    "submit": "Save Changes",
+    "cancel": null,
+    "submitStyle": null
+   }
+  ]
+ },
+ "inspection-time/create": {
+  "pageTitle": "Create Inspection Time",
+  "h1": "Add Inspection Time",
+  "head": {
+   "cls": "d-flex justify-content-between align-items-center mb-4",
+   "h1cls": "fs-3 fw-bold text-dark m-0",
+   "back": "Back"
+  },
+  "formAttrs": {},
+  "layout": [
+   {
+    "t": "field",
+    "name": "property_id",
+    "label": "Property",
+    "req": true,
+    "type": "select",
+    "placeholderOption": "-- Select Property --",
+    "cls": "form-control form-select",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "row",
+    "cls": "row",
+    "cols": [
+     {
+      "cls": "col-md-6 mb-3",
+      "items": [
+       {
+        "t": "field",
+        "name": "starts_at",
+        "label": "Start Date & Time",
+        "req": true,
+        "type": "datetime-local",
+        "cls": "form-control",
+        "wrap": ""
+       }
+      ]
+     },
+     {
+      "cls": "col-md-6 mb-3",
+      "items": [
+       {
+        "t": "field",
+        "name": "ends_at",
+        "label": "End Date & Time",
+        "req": true,
+        "type": "datetime-local",
+        "cls": "form-control",
+        "wrap": ""
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "field",
+    "name": "is_active",
+    "type": "switch",
+    "switchLabel": "Active",
+    "defaultOn": true,
+    "bare": true,
+    "wrap": "mb-3 form-check form-switch"
+   },
+   {
+    "t": "buttons",
+    "cls": "d-flex gap-2",
+    "submit": "Save",
+    "cancel": "Cancel",
+    "submitStyle": null
+   }
+  ]
+ },
+ "inspection-time/edit": {
+  "pageTitle": "Edit Inspection Time",
+  "h1": "Edit Inspection Time",
+  "head": {
+   "cls": "d-flex justify-content-between align-items-center mb-4",
+   "h1cls": "fs-3 fw-bold text-dark m-0",
+   "back": "Back"
+  },
+  "formAttrs": {},
+  "layout": [
+   {
+    "t": "field",
+    "name": "property_id",
+    "label": "Property",
+    "req": true,
+    "type": "select",
+    "placeholderOption": "-- Select Property --",
+    "cls": "form-control form-select",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "row",
+    "cls": "row",
+    "cols": [
+     {
+      "cls": "col-md-6 mb-3",
+      "items": [
+       {
+        "t": "field",
+        "name": "starts_at",
+        "label": "Start Date & Time",
+        "req": true,
+        "type": "datetime-local",
+        "cls": "form-control",
+        "wrap": ""
+       }
+      ]
+     },
+     {
+      "cls": "col-md-6 mb-3",
+      "items": [
+       {
+        "t": "field",
+        "name": "ends_at",
+        "label": "End Date & Time",
+        "req": true,
+        "type": "datetime-local",
+        "cls": "form-control",
+        "wrap": ""
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "field",
+    "name": "is_active",
+    "type": "switch",
+    "switchLabel": "Active",
+    "defaultOn": false,
+    "bare": true,
+    "wrap": "mb-3 form-check form-switch"
+   },
+   {
+    "t": "buttons",
+    "cls": "d-flex gap-2",
+    "submit": "Update",
+    "cancel": "Cancel",
+    "submitStyle": null
+   }
+  ]
+ },
+ "inspection-time/index": {
+  "pageTitle": "Inspection Times",
+  "h1": "Inspection Times",
+  "head": {
+   "cls": "d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-4 gap-3",
+   "h1cls": "fs-3 fw-bold text-dark m-0",
+   "back": null
+  },
+  "formAttrs": {},
+  "layout": [
+   {
+    "t": "buttons",
+    "cls": null,
+    "submit": "",
+    "cancel": null,
+    "submitStyle": null
+   }
+  ],
+  "list": {
+   "cardTitle": "All Inspection Times",
+   "addText": "Add Inspection Time",
+   "ths": [
+    {
+     "html": "SL",
+     "cls": "",
+     "style": "width: 60px;"
+    },
+    {
+     "html": "Property",
+     "cls": "",
+     "style": null
+    },
+    {
+     "html": "Time",
+     "cls": "",
+     "style": "width: 220px;"
+    },
+    {
+     "html": "Address",
+     "cls": "",
+     "style": null
+    },
+    {
+     "html": "Property Type",
+     "cls": "",
+     "style": "width: 150px;"
+    },
+    {
+     "html": "Agent",
+     "cls": "",
+     "style": "width: 150px;"
+    },
+    {
+     "html": "Status",
+     "cls": "",
+     "style": "width: 100px;"
+    },
+    {
+     "html": "Actions",
+     "cls": "",
+     "style": "width: 100px;"
+    }
+   ],
+   "tableCls": "table table-bordered mb-0",
+   "theadCls": "table-light",
+   "emptyAttrs": "colspan=\"8\" class=\"text-center text-muted py-4\"",
+   "empty": "No inspection times found.",
+   "footer": true
+  }
+ },
+ "maintenance-request/banner-edit": {
+  "pageTitle": "CTA Update",
+  "h1": "Edit Banner",
+  "head": {
+   "cls": "d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-4 gap-3",
+   "h1cls": "fs-3 fw-bold text-dark mb-4",
+   "back": null
+  },
+  "tips": "<div class=\"row g-3\">\n<div class=\"col-12\">\n<h6 class=\"alert-heading mb-2\">\n[[fa:lightbulb]] Tips for Creating Banner\n                    </h6>\n</div>\n<div class=\"col-md-6\">\n<ul class=\"list-unstyled\">\n<li class=\"mb-2\"><strong>Title:</strong> Keep it short and catchy</li>\n</ul>\n</div>\n<div class=\"col-md-6\">\n<ul class=\"list-unstyled\">\n<li class=\"mb-2\"><strong>Banner Image Size:</strong> Use 1450x600px for best results</li>\n</ul>\n</div>\n</div>",
+  "tipsCls": "alert alert-info alert-dismissible fade show mb-4",
+  "formAttrs": {
+   "autocomplete": "off"
+  },
+  "layout": [
+   {
+    "t": "field",
+    "name": "title",
+    "label": "Title",
+    "req": false,
+    "type": "text",
+    "cls": "form-control",
+    "ph": "Enter banner title",
+    "ac": "off",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "field",
+    "name": "image",
+    "label": "Banner Image",
+    "req": false,
+    "type": "image",
+    "accept": "image/*",
+    "variant": "edit",
+    "current": true,
+    "dropText": "Drag and drop your image here or click to browse",
+    "id": "imageInput1",
+    "ac": "off",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "hr",
+    "cls": "my-4"
+   },
+   {
+    "t": "buttons",
+    "cls": "d-flex gap-2 flex-wrap",
+    "submit": "Save Changes",
+    "cancel": null,
+    "submitStyle": null
+   }
+  ]
+ },
+ "maintenance-request/index": {
+  "pageTitle": "Maintenance Requests",
+  "h1": "Maintenance Requests",
+  "head": {
+   "cls": "d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-4 gap-3",
+   "h1cls": "fs-3 fw-bold text-dark m-0",
+   "back": null
+  },
+  "formAttrs": {},
+  "layout": [
+   {
+    "t": "buttons",
+    "cls": null,
+    "submit": "",
+    "cancel": null,
+    "submitStyle": null
+   }
+  ],
+  "list": {
+   "cardTitle": "All Requests",
+   "addText": "Banner Update",
+   "ths": [
+    {
+     "html": "SL",
+     "cls": "",
+     "style": "width: 60px;"
+    },
+    {
+     "html": "Tenant",
+     "cls": "",
+     "style": null
+    },
+    {
+     "html": "Property Address",
+     "cls": "",
+     "style": null
+    },
+    {
+     "html": "Manager",
+     "cls": "",
+     "style": null
+    },
+    {
+     "html": "Request Date",
+     "cls": "",
+     "style": null
+    },
+    {
+     "html": "Status",
+     "cls": "",
+     "style": null
+    },
+    {
+     "html": "Read",
+     "cls": "",
+     "style": null
+    },
+    {
+     "html": "Submitted",
+     "cls": "",
+     "style": null
+    },
+    {
+     "html": "Actions",
+     "cls": "",
+     "style": "width: 140px;"
+    }
+   ],
+   "tableCls": "table table-bordered mb-0",
+   "theadCls": "table-light",
+   "emptyAttrs": "colspan=\"9\" class=\"text-center text-muted py-4\"",
+   "empty": "No maintenance requests found",
+   "footer": true
+  }
+ },
+ "maintenance-request/show": {
+  "pageTitle": "Maintenance Request Details",
+  "h1": "Maintenance Request Details",
+  "head": {
+   "cls": "d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-4 gap-3",
+   "h1cls": "fs-3 fw-bold text-dark m-0",
+   "back": null
+  },
+  "formAttrs": {},
+  "layout": [
+   {
+    "t": "field",
+    "name": "status",
+    "label": "Status",
+    "req": false,
+    "type": "select",
+    "placeholderOption": null,
+    "cls": "form-select",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "field",
+    "name": "notes",
+    "label": "Notes",
+    "req": false,
+    "type": "textarea",
+    "rows": 4,
+    "cls": "form-control",
+    "ph": "Add notes for your team...",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "buttons",
+    "cls": null,
+    "submit": "Save Changes",
+    "cancel": null,
+    "submitStyle": null
+   }
+  ]
+ },
+ "employee/designation-create": {
+  "pageTitle": "Slider Create",
+  "h1": "Add New Designation",
+  "formAttrs": {},
+  "layout": [
+   {
+    "t": "field",
+    "name": "title",
+    "label": "Title",
+    "req": true,
+    "type": "text",
+    "cls": "form-control",
+    "ph": "Enter slider title",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "row",
+    "cls": "row",
+    "cols": [
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "sort_order",
+        "label": "Display Order",
+        "req": false,
+        "type": "number",
+        "min": "0",
+        "cls": "form-control",
+        "help": "Lower number appears first",
+        "wrap": "mb-3"
+       }
+      ]
+     },
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "is_active",
+        "label": "Status",
+        "req": false,
+        "type": "switch",
+        "switchLabel": "Active",
+        "defaultOn": true,
+        "id": "isActive",
+        "wrap": "mb-3"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "hr",
+    "cls": "my-4"
+   },
+   {
+    "t": "buttons",
+    "cls": "d-flex gap-2",
+    "submit": "Save Designation",
+    "cancel": "Cancel",
+    "submitStyle": "background-color: #1A47FB;"
+   }
+  ]
+ },
+ "employee/designation-edit": {
+  "pageTitle": "Slider Create",
+  "h1": "Edit Designation",
+  "formAttrs": {},
+  "layout": [
+   {
+    "t": "field",
+    "name": "title",
+    "label": "Title",
+    "req": true,
+    "type": "text",
+    "cls": "form-control",
+    "ph": "Enter slider title",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "row",
+    "cls": "row",
+    "cols": [
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "sort_order",
+        "label": "Display Order",
+        "req": false,
+        "type": "number",
+        "min": "0",
+        "cls": "form-control",
+        "help": "Lower number appears first",
+        "wrap": "mb-3"
+       }
+      ]
+     },
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "is_active",
+        "label": "Status",
+        "req": false,
+        "type": "switch",
+        "switchLabel": "Active",
+        "defaultOn": false,
+        "id": "isActive",
+        "wrap": "mb-3"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "hr",
+    "cls": "my-4"
+   },
+   {
+    "t": "buttons",
+    "cls": "d-flex gap-2",
+    "submit": "Update Designation",
+    "cancel": "Cancel",
+    "submitStyle": "background-color: #1A47FB;"
+   }
+  ]
+ },
+ "employee/designation-index": {
+  "pageTitle": "Slider List",
+  "h1": "Designation",
+  "head": {
+   "cls": "d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-4 gap-3",
+   "h1cls": "fs-3 fw-bold text-dark m-0",
+   "back": null
+  },
+  "formAttrs": {},
+  "layout": [
+   {
+    "t": "buttons",
+    "cls": null,
+    "submit": "",
+    "cancel": null,
+    "submitStyle": null
+   }
+  ],
+  "list": {
+   "cardTitle": "All Designation",
+   "addText": "Add Designation",
+   "ths": [
+    {
+     "html": "SL No.",
+     "cls": "fw-bold text-dark",
+     "style": "width: 60px;"
+    },
+    {
+     "html": "Title",
+     "cls": "fw-bold text-dark",
+     "style": null
+    },
+    {
+     "html": "Status",
+     "cls": "fw-bold text-dark",
+     "style": "width: 90px;"
+    },
+    {
+     "html": "Order",
+     "cls": "fw-bold text-dark",
+     "style": "width: 70px;"
+    },
+    {
+     "html": "Actions",
+     "cls": "fw-bold text-dark",
+     "style": "width: 100px;"
+    }
+   ],
+   "tableCls": "table table-bordered mb-0",
+   "theadCls": "table-light",
+   "emptyAttrs": "colspan=\"4\" class=\"text-center text-muted py-4\"",
+   "empty": "No designation found",
+   "footer": true
+  }
+ },
+ "employee/employee-create": {
+  "pageTitle": "Employee Create",
+  "h1": "Add New Employee",
+  "tips": "<div class=\"row g-3\">\n<div class=\"col-12\">\n<h6 class=\"alert-heading mb-2\">\n[[fa:lightbulb]] Tips for Adding Employees\n                    </h6>\n</div>\n<div class=\"col-md-6\">\n<ul class=\"list-unstyled\">\n<li class=\"mb-2\"><strong>Image Size:</strong> Use 270x300px for best results</li>\n<li class=\"mb-2\"><strong>Image Format:</strong> JPG or PNG recommended</li>\n<li class=\"mb-2\"><strong>Name:</strong> Keep it clear and professional</li>\n</ul>\n</div>\n<div class=\"col-md-6\">\n<ul class=\"list-unstyled\">\n<li class=\"mb-2\"><strong>License Number:</strong> Real estate license</li>\n<li class=\"mb-2\"><strong>Bio:</strong> Brief professional summary</li>\n<li class=\"mb-2\"><strong>Active:</strong> Check to show this employee on website</li>\n</ul>\n</div>\n</div>",
+  "tipsCls": "alert alert-info alert-dismissible fade show mb-4",
+  "formAttrs": {},
+  "layout": [
+   {
+    "t": "row",
+    "cls": "row",
+    "cols": [
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "first_name",
+        "label": "First Name",
+        "req": true,
+        "type": "text",
+        "cls": "form-control",
+        "ph": "Enter first name",
+        "ac": "off",
+        "wrap": "mb-3"
+       }
+      ]
+     },
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "last_name",
+        "label": "Last Name",
+        "req": true,
+        "type": "text",
+        "cls": "form-control",
+        "ph": "Enter last name",
+        "ac": "off",
+        "wrap": "mb-3"
+       }
+      ]
+     },
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "email",
+        "label": "Email",
+        "req": false,
+        "type": "email",
+        "cls": "form-control",
+        "ph": "Enter email address",
+        "ac": "off",
+        "wrap": "mb-3"
+       }
+      ]
+     },
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "phone",
+        "label": "Phone",
+        "req": false,
+        "type": "tel",
+        "cls": "form-control",
+        "ph": "Enter phone number",
+        "ac": "off",
+        "wrap": "mb-3"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "field",
+    "name": "bio",
+    "label": "Bio",
+    "req": false,
+    "type": "textarea",
+    "rows": 3,
+    "cls": "form-control",
+    "ph": "Enter employee bio",
+    "ac": "off",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "hr",
+    "cls": "my-4"
+   },
+   {
+    "t": "field",
+    "name": "image",
+    "label": "Employee Image",
+    "req": false,
+    "type": "image",
+    "accept": "image/*",
+    "variant": "create",
+    "current": false,
+    "dropText": "Drag and drop your image here or click to browse",
+    "id": "imageInput",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "hr",
+    "cls": "my-4"
+   },
+   {
+    "t": "row",
+    "cls": "row",
+    "cols": [
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "license_number",
+        "label": "License Number",
+        "req": false,
+        "type": "text",
+        "cls": "form-control",
+        "ph": "e.g. LIC12345",
+        "ac": "off",
+        "wrap": "mb-3"
+       }
+      ]
+     },
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "designation_id",
+        "label": "Select Designation",
+        "req": true,
+        "type": "select",
+        "placeholderOption": "Select designation",
+        "cls": "form-select",
+        "wrap": "mb-3"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "hr",
+    "cls": "my-4"
+   },
+   {
+    "t": "row",
+    "cls": "row",
+    "cols": [
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "is_active",
+        "label": "Active Status",
+        "req": false,
+        "type": "switch",
+        "switchLabel": "Active (Show on website)",
+        "defaultOn": true,
+        "id": "isActive",
+        "wrap": "mb-3"
+       }
+      ]
+     },
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "is_featured",
+        "label": "Featured",
+        "req": false,
+        "type": "switch",
+        "switchLabel": "Featured Employee (This employee will be shown in all property listings)",
+        "defaultOn": false,
+        "id": "isFeatured",
+        "wrap": "mb-3"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "hr",
+    "cls": "my-4"
+   },
+   {
+    "t": "buttons",
+    "cls": "d-flex gap-2",
+    "submit": "Save Employee",
+    "cancel": "Cancel",
+    "submitStyle": null
+   }
+  ]
+ },
+ "employee/employee-edit": {
+  "pageTitle": "Employee Create",
+  "h1": "Edit Employee",
+  "tips": "<div class=\"row g-3\">\n<div class=\"col-12\">\n<h6 class=\"alert-heading mb-2\">\n[[fa:lightbulb]] Tips for Editing Employees\n                    </h6>\n</div>\n<div class=\"col-md-6\">\n<ul class=\"list-unstyled\">\n<li class=\"mb-2\"><strong>Image Size:</strong> Use 270x300px for best results</li>\n<li class=\"mb-2\"><strong>Image Format:</strong> JPG or PNG recommended</li>\n<li class=\"mb-2\"><strong>Name:</strong> Keep it clear and professional</li>\n</ul>\n</div>\n<div class=\"col-md-6\">\n<ul class=\"list-unstyled\">\n<li class=\"mb-2\"><strong>License Number:</strong> Real estate license</li>\n<li class=\"mb-2\"><strong>Bio:</strong> Brief professional summary</li>\n<li class=\"mb-2\"><strong>Active:</strong> Check to show this employee on website</li>\n</ul>\n</div>\n</div>",
+  "tipsCls": "alert alert-info alert-dismissible fade show mb-4",
+  "formAttrs": {},
+  "layout": [
+   {
+    "t": "row",
+    "cls": "row",
+    "cols": [
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "first_name",
+        "label": "First Name",
+        "req": true,
+        "type": "text",
+        "cls": "form-control",
+        "ph": "Enter first name",
+        "ac": "off",
+        "wrap": "mb-3"
+       }
+      ]
+     },
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "last_name",
+        "label": "Last Name",
+        "req": true,
+        "type": "text",
+        "cls": "form-control",
+        "ph": "Enter last name",
+        "ac": "off",
+        "wrap": "mb-3"
+       }
+      ]
+     },
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "email",
+        "label": "Email",
+        "req": false,
+        "type": "email",
+        "cls": "form-control",
+        "ph": "Enter email address",
+        "ac": "off",
+        "wrap": "mb-3"
+       }
+      ]
+     },
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "phone",
+        "label": "Phone",
+        "req": false,
+        "type": "tel",
+        "cls": "form-control",
+        "ph": "Enter phone number",
+        "ac": "off",
+        "wrap": "mb-3"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "field",
+    "name": "bio",
+    "label": "Bio",
+    "req": false,
+    "type": "textarea",
+    "rows": 3,
+    "cls": "form-control",
+    "ph": "Enter employee bio",
+    "ac": "off",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "hr",
+    "cls": "my-4"
+   },
+   {
+    "t": "field",
+    "name": "image",
+    "label": "Employee Image",
+    "req": false,
+    "type": "image",
+    "accept": "image/*",
+    "variant": "create",
+    "current": true,
+    "dropText": "Drag and drop your image here or click to browse",
+    "id": "imageInput",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "hr",
+    "cls": "my-4"
+   },
+   {
+    "t": "row",
+    "cls": "row",
+    "cols": [
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "license_number",
+        "label": "License Number",
+        "req": false,
+        "type": "text",
+        "cls": "form-control",
+        "ph": "e.g. LIC12345",
+        "ac": "off",
+        "wrap": "mb-3"
+       }
+      ]
+     },
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "designation_id",
+        "label": "Select Designation",
+        "req": true,
+        "type": "select",
+        "placeholderOption": "Select designation",
+        "cls": "form-select",
+        "wrap": "mb-3"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "hr",
+    "cls": "my-4"
+   },
+   {
+    "t": "row",
+    "cls": "row",
+    "cols": [
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "is_active",
+        "label": "Active Status",
+        "req": false,
+        "type": "switch",
+        "switchLabel": "Active (Show on website)",
+        "defaultOn": false,
+        "id": "isActive",
+        "wrap": "mb-3"
+       }
+      ]
+     },
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "is_featured",
+        "label": "Featured",
+        "req": false,
+        "type": "switch",
+        "switchLabel": "Featured Employee (This employee will be shown in all property listings)",
+        "defaultOn": false,
+        "id": "isFeatured",
+        "wrap": "mb-3"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "hr",
+    "cls": "my-4"
+   },
+   {
+    "t": "buttons",
+    "cls": "d-flex gap-2",
+    "submit": "Save Changes",
+    "cancel": "Cancel",
+    "submitStyle": null
+   }
+  ]
+ },
+ "employee/employee-index": {
+  "pageTitle": "Slider List",
+  "h1": "Employees",
+  "head": {
+   "cls": "d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-4 gap-3",
+   "h1cls": "fs-3 fw-bold text-dark m-0",
+   "back": null
+  },
+  "formAttrs": {},
+  "layout": [
+   {
+    "t": "buttons",
+    "cls": null,
+    "submit": "",
+    "cancel": null,
+    "submitStyle": null
+   }
+  ],
+  "list": {
+   "cardTitle": "All Employees",
+   "addText": "Add Employee",
+   "ths": [
+    {
+     "html": "SL No.",
+     "cls": "fw-bold text-dark",
+     "style": "width: 60px;"
+    },
+    {
+     "html": "Image",
+     "cls": "fw-bold text-dark",
+     "style": "width: 100px;"
+    },
+    {
+     "html": "Name",
+     "cls": "fw-bold text-dark",
+     "style": null
+    },
+    {
+     "html": "Designation",
+     "cls": "fw-bold text-dark",
+     "style": null
+    },
+    {
+     "html": "Phone",
+     "cls": "fw-bold text-dark",
+     "style": null
+    },
+    {
+     "html": "Email",
+     "cls": "fw-bold text-dark",
+     "style": null
+    },
+    {
+     "html": "Status",
+     "cls": "fw-bold text-dark",
+     "style": "width: 90px;"
+    },
+    {
+     "html": "Actions",
+     "cls": "fw-bold text-dark",
+     "style": "width: 100px;"
+    }
+   ],
+   "tableCls": "table table-bordered mb-0",
+   "theadCls": "table-light",
+   "emptyAttrs": "colspan=\"8\" class=\"text-center text-muted py-4\"",
+   "empty": "No employee found",
+   "footer": true
+  }
+ },
+ "company/edit": {
+  "pageTitle": "Company Information Update",
+  "h1": "Edit Company Information",
+  "tips": "<h6 class=\"alert-heading mb-2\">[[fa:lightbulb]] Tips</h6>\n<ul class=\"mb-0\">\n<li>Keep company name short and clear</li>\n<li>Use proper formats for email, phone, website</li>\n<li>Logo image: 200x200px recommended, JPG or PNG</li>\n</ul>",
+  "tipsCls": "alert alert-info alert-dismissible fade show mb-4",
+  "formAttrs": {
+   "autocomplete": "off"
+  },
+  "layout": [
+   {
+    "t": "field",
+    "name": "name",
+    "label": "Company Name",
+    "req": true,
+    "type": "text",
+    "cls": "form-control",
+    "ph": "Enter company name",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "field",
+    "name": "about",
+    "label": "About",
+    "req": false,
+    "type": "textarea",
+    "rows": 2,
+    "cls": "form-control",
+    "ph": "Short about text",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "field",
+    "name": "description",
+    "label": "Description",
+    "req": false,
+    "type": "textarea",
+    "rows": 4,
+    "cls": "form-control",
+    "ph": "Full description",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "row",
+    "cls": "row",
+    "cols": [
+     {
+      "cls": "col-md-6 mb-3",
+      "items": [
+       {
+        "t": "field",
+        "name": "email",
+        "label": "Email",
+        "req": false,
+        "type": "email",
+        "cls": "form-control",
+        "ph": "email@example.com",
+        "wrap": ""
+       }
+      ]
+     },
+     {
+      "cls": "col-md-6 mb-3",
+      "items": [
+       {
+        "t": "field",
+        "name": "phone",
+        "label": "Phone",
+        "req": false,
+        "type": "text",
+        "cls": "form-control",
+        "ph": "+1234567890",
+        "wrap": ""
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "row",
+    "cls": "row",
+    "cols": [
+     {
+      "cls": "col-md-6 mb-3",
+      "items": [
+       {
+        "t": "field",
+        "name": "website",
+        "label": "Website",
+        "req": false,
+        "type": "url",
+        "cls": "form-control",
+        "ph": "https://example.com",
+        "wrap": ""
+       }
+      ]
+     },
+     {
+      "cls": "col-md-6 mb-3",
+      "items": [
+       {
+        "t": "field",
+        "name": "abn",
+        "label": "ABN",
+        "req": false,
+        "type": "text",
+        "cls": "form-control",
+        "ph": "ABN number",
+        "wrap": ""
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "field",
+    "name": "founded_year",
+    "label": "Founded Year",
+    "req": false,
+    "type": "number",
+    "cls": "form-control",
+    "ph": "e.g. 2005",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "field",
+    "name": "address_line_1",
+    "label": "Address Line 1",
+    "req": false,
+    "type": "textarea",
+    "rows": 2,
+    "cls": "form-control",
+    "ph": "Street address",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "field",
+    "name": "address_line_2",
+    "label": "Address Line 2",
+    "req": false,
+    "type": "textarea",
+    "rows": 2,
+    "cls": "form-control",
+    "ph": "Street address",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "row",
+    "cls": "row",
+    "cols": [
+     {
+      "cls": "col-md-4 mb-3",
+      "items": [
+       {
+        "t": "field",
+        "name": "city",
+        "label": "City",
+        "req": false,
+        "type": "text",
+        "cls": "form-control",
+        "wrap": ""
+       }
+      ]
+     },
+     {
+      "cls": "col-md-4 mb-3",
+      "items": [
+       {
+        "t": "field",
+        "name": "state",
+        "label": "State",
+        "req": false,
+        "type": "text",
+        "cls": "form-control",
+        "wrap": ""
+       }
+      ]
+     },
+     {
+      "cls": "col-md-4 mb-3",
+      "items": [
+       {
+        "t": "field",
+        "name": "postcode",
+        "label": "Postcode",
+        "req": false,
+        "type": "text",
+        "cls": "form-control",
+        "wrap": ""
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "row",
+    "cls": "row",
+    "cols": [
+     {
+      "cls": "col-md-6 mb-3",
+      "items": [
+       {
+        "t": "field",
+        "name": "latitude",
+        "label": "Latitude",
+        "req": false,
+        "type": "text",
+        "cls": "form-control",
+        "ph": "e.g. -37.8136",
+        "wrap": ""
+       }
+      ]
+     },
+     {
+      "cls": "col-md-6 mb-3",
+      "items": [
+       {
+        "t": "field",
+        "name": "longitude",
+        "label": "Longitude",
+        "req": false,
+        "type": "text",
+        "cls": "form-control",
+        "ph": "e.g. 144.9631",
+        "wrap": ""
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "row",
+    "cls": "row",
+    "cols": [
+     {
+      "cls": "col-md-6 mb-3",
+      "items": [
+       {
+        "t": "field",
+        "name": "facebook_link",
+        "label": "Facebook Link",
+        "req": false,
+        "type": "url",
+        "cls": "form-control",
+        "ph": "https://example.com",
+        "wrap": ""
+       }
+      ]
+     },
+     {
+      "cls": "col-md-6 mb-3",
+      "items": [
+       {
+        "t": "field",
+        "name": "linkedin_link",
+        "label": "Linkedin Link",
+        "req": false,
+        "type": "text",
+        "cls": "form-control",
+        "ph": "https://example.com",
+        "wrap": ""
+       }
+      ]
+     },
+     {
+      "cls": "col-md-6 mb-3",
+      "items": [
+       {
+        "t": "field",
+        "name": "instagram_link",
+        "label": "Instagram Link",
+        "req": false,
+        "type": "text",
+        "cls": "form-control",
+        "ph": "https://example.com",
+        "wrap": ""
+       }
+      ]
+     },
+     {
+      "cls": "col-md-6 mb-3",
+      "items": [
+       {
+        "t": "field",
+        "name": "youtube_link",
+        "label": "Youtube Link",
+        "req": false,
+        "type": "text",
+        "cls": "form-control",
+        "ph": "https://example.com",
+        "wrap": ""
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "field",
+    "name": "logo",
+    "label": "Header Logo",
+    "req": false,
+    "type": "image",
+    "accept": "image/*",
+    "variant": "edit",
+    "current": true,
+    "dropText": "Drag and drop your image here or click to browse",
+    "id": "imageInput1",
+    "ac": "off",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "field",
+    "name": "footer_logo",
+    "label": "Footer Logo",
+    "req": false,
+    "type": "image",
+    "accept": "image/*",
+    "variant": "edit",
+    "current": true,
+    "dropText": "Drag and drop your footer logo here or click to browse",
+    "id": "footerLogoInput",
+    "ac": "off",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "hr",
+    "cls": "my-4"
+   },
+   {
+    "t": "buttons",
+    "cls": null,
+    "submit": "Save Changes",
+    "cancel": null,
+    "submitStyle": null
+   }
+  ]
+ },
+ "property/banner-edit": {
+  "pageTitle": "CTA Update",
+  "h1": "Edit Banner",
+  "tips": "<div class=\"row g-3\">\n<div class=\"col-12\">\n<h6 class=\"alert-heading mb-2\">\n[[fa:lightbulb]] Tips for Creating Banner\n                    </h6>\n</div>\n<div class=\"col-md-6\">\n<ul class=\"list-unstyled\">\n<li class=\"mb-2\"><strong>Title:</strong> Keep it short and catchy</li>\n</ul>\n</div>\n<div class=\"col-md-6\">\n<ul class=\"list-unstyled\">\n<li class=\"mb-2\"><strong>Banner Image Size:</strong> Use 1450x600px for best results</li>\n</ul>\n</div>\n</div>",
+  "tipsCls": "alert alert-info alert-dismissible fade show mb-4",
+  "formAttrs": {
+   "autocomplete": "off"
+  },
+  "layout": [
+   {
+    "t": "field",
+    "name": "title",
+    "label": "Title",
+    "req": false,
+    "type": "text",
+    "cls": "form-control",
+    "ph": "Enter banner title",
+    "ac": "off",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "field",
+    "name": "image",
+    "label": "Banner Image",
+    "req": false,
+    "type": "image",
+    "accept": "image/*",
+    "variant": "edit",
+    "current": true,
+    "dropText": "Drag and drop your image here or click to browse",
+    "id": "imageInput1",
+    "ac": "off",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "hr",
+    "cls": "my-4"
+   },
+   {
+    "t": "buttons",
+    "cls": "d-flex gap-2 flex-wrap",
+    "submit": "Save Changes",
+    "cancel": null,
+    "submitStyle": null
+   }
+  ]
+ },
+ "property/create": {
+  "pageTitle": "Property Create",
+  "h1": "Add New Property",
+  "formAttrs": {},
+  "layout": [
+   {
+    "t": "html",
+    "tag": "h5",
+    "cls": "fw-bold text-secondary mb-3",
+    "html": "Basic Information"
+   },
+   {
+    "t": "field",
+    "name": "title",
+    "label": "Title",
+    "req": true,
+    "type": "text",
+    "cls": "form-control",
+    "ph": "Enter property title",
+    "ac": "off",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "field",
+    "name": "description",
+    "label": "Description",
+    "req": true,
+    "type": "textarea",
+    "cls": "form-control",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "row",
+    "cls": "row",
+    "cols": [
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "category_id",
+        "label": "Category",
+        "req": true,
+        "type": "select",
+        "placeholderOption": "-- Select Category --",
+        "cls": "form-control form-select",
+        "wrap": "mb-3"
+       }
+      ]
+     },
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "type_id",
+        "label": "Property Type",
+        "req": true,
+        "type": "select",
+        "placeholderOption": "-- Select Property Type --",
+        "cls": "form-control form-select",
+        "wrap": "mb-3"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "row",
+    "cls": "row",
+    "cols": [
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "listing_type",
+        "label": "Listing Type",
+        "req": true,
+        "type": "select",
+        "placeholderOption": null,
+        "options": [
+         {
+          "value": "sale",
+          "label": "For Sale"
+         },
+         {
+          "value": "rent",
+          "label": "For Rent"
+         }
+        ],
+        "cls": "form-control form-select",
+        "wrap": "mb-3"
+       }
+      ]
+     },
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "status",
+        "label": "Status",
+        "req": true,
+        "type": "select",
+        "placeholderOption": null,
+        "options": [
+         {
+          "value": "available",
+          "label": "Available"
+         },
+         {
+          "value": "sold",
+          "label": "Sold"
+         },
+         {
+          "value": "rented",
+          "label": "Rented"
+         }
+        ],
+        "cls": "form-control form-select",
+        "wrap": "mb-3"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "hr",
+    "cls": "my-4"
+   },
+   {
+    "t": "html",
+    "tag": "h5",
+    "cls": "fw-bold text-secondary mb-3",
+    "html": "Pricing"
+   },
+   {
+    "t": "row",
+    "cls": "row",
+    "cols": [
+     {
+      "cls": "mb-3",
+      "items": [
+       {
+        "t": "field",
+        "name": "price",
+        "label": "Price",
+        "req": true,
+        "type": "number",
+        "step": "0.01",
+        "cls": "form-control",
+        "ph": "0.00",
+        "wrap": ""
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "row",
+    "cls": "row",
+    "cols": [
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "price_label",
+        "label": "Price freeform text",
+        "req": false,
+        "type": "text",
+        "cls": "form-control",
+        "ph": "e.g. $100-200, $100 per month, Negotiable",
+        "wrap": "mb-3"
+       }
+      ]
+     },
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "rental_period",
+        "label": "Rental Period",
+        "req": false,
+        "type": "select",
+        "placeholderOption": "-- Not Applicable --",
+        "options": [
+         {
+          "value": "weekly",
+          "label": "Weekly"
+         },
+         {
+          "value": "monthly",
+          "label": "Monthly"
+         },
+         {
+          "value": "yearly",
+          "label": "Yearly"
+         }
+        ],
+        "cls": "form-control form-select",
+        "wrap": "mb-3"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "hr",
+    "cls": "my-4"
+   },
+   {
+    "t": "html",
+    "tag": "h5",
+    "cls": "fw-bold text-secondary mb-3",
+    "html": "Location"
+   },
+   {
+    "t": "field",
+    "name": "address",
+    "label": "Full Address",
+    "req": true,
+    "type": "text",
+    "cls": "form-control",
+    "ph": "Enter full address",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "field",
+    "name": "suburb_id",
+    "label": "Suburb",
+    "req": true,
+    "type": "select",
+    "placeholderOption": "-- Select Suburb --",
+    "cls": "form-control form-select",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "map",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "row",
+    "cls": "row",
+    "cols": [
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "latitude",
+        "label": "Latitude",
+        "req": true,
+        "type": "number",
+        "step": "any",
+        "cls": "form-control",
+        "ph": "Latitude",
+        "wrap": "mb-3"
+       }
+      ]
+     },
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "longitude",
+        "label": "Longitude",
+        "req": true,
+        "type": "number",
+        "step": "any",
+        "cls": "form-control",
+        "ph": "Longitude",
+        "wrap": "mb-3"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "hr",
+    "cls": "my-4"
+   },
+   {
+    "t": "html",
+    "tag": "h5",
+    "cls": "fw-bold text-secondary mb-3",
+    "html": "Property Details"
+   },
+   {
+    "t": "row",
+    "cls": "row",
+    "cols": [
+     {
+      "cls": "col-md-4",
+      "items": [
+       {
+        "t": "field",
+        "name": "bedrooms",
+        "label": "Bedrooms",
+        "req": false,
+        "type": "number",
+        "min": "0",
+        "cls": "form-control",
+        "wrap": "mb-3"
+       }
+      ]
+     },
+     {
+      "cls": "col-md-4",
+      "items": [
+       {
+        "t": "field",
+        "name": "bathrooms",
+        "label": "Bathrooms",
+        "req": false,
+        "type": "number",
+        "min": "0",
+        "cls": "form-control",
+        "wrap": "mb-3"
+       }
+      ]
+     },
+     {
+      "cls": "col-md-4",
+      "items": [
+       {
+        "t": "field",
+        "name": "garages",
+        "label": "Garages",
+        "req": false,
+        "type": "number",
+        "min": "0",
+        "cls": "form-control",
+        "wrap": "mb-3"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "row",
+    "cls": "row",
+    "cols": [
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "land_area",
+        "label": "Land Area",
+        "req": false,
+        "type": "number",
+        "step": "0.01",
+        "cls": "form-control",
+        "ph": "0.00",
+        "group": {
+         "unit": {
+          "name": "land_area_unit",
+          "style": "max-width: 100px;",
+          "options": [
+           {
+            "value": "sqm",
+            "label": "sqm"
+           }
+          ]
+         }
+        },
+        "wrap": "mb-3"
+       }
+      ]
+     },
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "building_area",
+        "label": "Building Area",
+        "req": false,
+        "type": "number",
+        "step": "0.01",
+        "cls": "form-control",
+        "ph": "0.00",
+        "group": {
+         "unit": {
+          "name": "building_area_unit",
+          "style": "max-width: 100px;",
+          "options": [
+           {
+            "value": "sqm",
+            "label": "sqm"
+           }
+          ]
+         }
+        },
+        "wrap": "mb-3"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "hr",
+    "cls": "my-4"
+   },
+   {
+    "t": "html",
+    "tag": "h5",
+    "cls": "fw-bold text-secondary mb-3",
+    "html": "Image"
+   },
+   {
+    "t": "field",
+    "name": "image",
+    "label": "Thumbnail/Featured Image * (Recommended Size: 740x540 px)",
+    "req": true,
+    "type": "image",
+    "accept": "image/*",
+    "variant": "edit",
+    "current": false,
+    "dropText": "Drag and drop your image here or click to browse",
+    "id": "imageInput1",
+    "ac": "off",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "hr",
+    "cls": "my-4"
+   },
+   {
+    "t": "html",
+    "tag": "h5",
+    "cls": "fw-bold text-secondary mb-3",
+    "html": "Status"
+   },
+   {
+    "t": "row",
+    "cls": "row",
+    "cols": [
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "is_active",
+        "label": "Active Status",
+        "req": false,
+        "type": "switch",
+        "switchLabel": "This property is active",
+        "defaultOn": true,
+        "id": "isActive",
+        "wrap": "mb-3"
+       }
+      ]
+     },
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "is_featured",
+        "label": "Featured",
+        "req": false,
+        "type": "switch",
+        "switchLabel": "Mark as featured property",
+        "defaultOn": true,
+        "id": "isFeatured",
+        "wrap": "mb-3"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "hr",
+    "cls": "my-4"
+   },
+   {
+    "t": "buttons",
+    "cls": "d-flex gap-2",
+    "submit": "Save Property",
+    "cancel": "Cancel",
+    "submitStyle": null
+   }
+  ]
+ },
+ "property/index": {
+  "pageTitle": "Property List",
+  "h1": "Property List",
+  "head": {
+   "cls": "d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-4 gap-3",
+   "h1cls": "fs-3 fw-bold text-dark m-0",
+   "back": null
+  },
+  "list": {
+   "cardTitle": "All Property",
+   "addText": "Add Property",
+   "ths": [
+    {
+     "html": "SL No.",
+     "cls": "fw-bold text-dark",
+     "style": "width: 60px;"
+    },
+    {
+     "html": "Image",
+     "cls": "fw-bold text-dark",
+     "style": "width: 100px;"
+    },
+    {
+     "html": "Title",
+     "cls": "fw-bold text-dark",
+     "style": null
+    },
+    {
+     "html": "Listing Type",
+     "cls": "fw-bold text-dark",
+     "style": "width: 100px;"
+    },
+    {
+     "html": "Price",
+     "cls": "fw-bold text-dark",
+     "style": "width: 100px;"
+    },
+    {
+     "html": "Status",
+     "cls": "fw-bold text-dark",
+     "style": "width: 100px;"
+    },
+    {
+     "html": "Source",
+     "cls": "fw-bold text-dark",
+     "style": "width: 100px;"
+    },
+    {
+     "html": "Actions",
+     "cls": "fw-bold text-dark",
+     "style": "width: 120px;"
+    }
+   ],
+   "tableCls": "table table-bordered mb-0",
+   "theadCls": "table-light",
+   "emptyAttrs": "colspan=\"5\" class=\"text-center text-muted py-4\"",
+   "empty": "No properties found",
+   "footer": true
+  }
+ },
+ "property/show": {
+  "pageTitle": "Property Details",
+  "h1": "{{ $property->title }}",
+  "tips": "No employees available",
+  "tipsCls": "alert alert-info",
+  "formAttrs": {},
+  "layout": [
+   {
+    "t": "field",
+    "name": "title",
+    "label": "Title",
+    "req": true,
+    "type": "text",
+    "cls": "form-control",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "field",
+    "name": "description",
+    "label": "Description",
+    "req": true,
+    "type": "textarea",
+    "cls": "form-control",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "row",
+    "cls": "row",
+    "cols": [
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "category_id",
+        "label": "Category",
+        "req": true,
+        "type": "select",
+        "placeholderOption": "-- Select Category --",
+        "cls": "form-control form-select",
+        "wrap": "mb-3"
+       }
+      ]
+     },
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "type_id",
+        "label": "Property Type",
+        "req": true,
+        "type": "select",
+        "placeholderOption": "-- Select Property Type --",
+        "cls": "form-control form-select",
+        "wrap": "mb-3"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "row",
+    "cls": "row",
+    "cols": [
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "listing_type",
+        "label": "Listing Type",
+        "req": true,
+        "type": "select",
+        "placeholderOption": null,
+        "options": [
+         {
+          "value": "sale",
+          "label": "listing_type == 'sale' ? 'selected' : '' }}>For Sale"
+         },
+         {
+          "value": "rent",
+          "label": "listing_type == 'rent' ? 'selected' : '' }}>For Rent"
+         }
+        ],
+        "cls": "form-control form-select",
+        "wrap": "mb-3"
+       }
+      ]
+     },
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "status",
+        "label": "Status",
+        "req": true,
+        "type": "select",
+        "placeholderOption": null,
+        "options": [
+         {
+          "value": "available",
+          "label": "status == 'available' ? 'selected' : '' }}>Available"
+         },
+         {
+          "value": "sold",
+          "label": "status == 'sold' ? 'selected' : '' }}> Sold"
+         },
+         {
+          "value": "rented",
+          "label": "status == 'rented' ? 'selected' : '' }}> Rented"
+         }
+        ],
+        "cls": "form-control form-select",
+        "wrap": "mb-3"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "html",
+    "tag": "h6",
+    "cls": "fw-bold text-secondary mt-4 mb-3",
+    "html": "Pricing"
+   },
+   {
+    "t": "row",
+    "cls": "row",
+    "cols": [
+     {
+      "cls": "mb-3",
+      "items": [
+       {
+        "t": "field",
+        "name": "price",
+        "label": "Price",
+        "req": true,
+        "type": "number",
+        "step": "0.01",
+        "cls": "form-control",
+        "wrap": ""
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "row",
+    "cls": "row",
+    "cols": [
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "price_label",
+        "label": "Price freeform text",
+        "req": false,
+        "type": "text",
+        "cls": "form-control",
+        "ph": "e.g. $100-200, $100 per month, Negotiable",
+        "wrap": "mb-3"
+       }
+      ]
+     },
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "rental_period",
+        "label": "Rental Period",
+        "req": false,
+        "type": "select",
+        "placeholderOption": "-- Not Applicable --",
+        "options": [
+         {
+          "value": "weekly",
+          "label": "rental_period) == 'weekly' ? 'selected' : '' }}>Weekly"
+         },
+         {
+          "value": "monthly",
+          "label": "rental_period) == 'monthly' ? 'selected' : '' }}>Monthly"
+         },
+         {
+          "value": "yearly",
+          "label": "rental_period) == 'yearly' ? 'selected' : '' }}>Yearly"
+         }
+        ],
+        "cls": "form-control form-select",
+        "wrap": "mb-3"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "html",
+    "tag": "h6",
+    "cls": "fw-bold text-secondary mt-4 mb-3",
+    "html": "Location"
+   },
+   {
+    "t": "field",
+    "name": "address",
+    "label": "Full Address",
+    "req": true,
+    "type": "text",
+    "cls": "form-control",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "field",
+    "name": "suburb_id",
+    "label": "Suburb",
+    "req": true,
+    "type": "select",
+    "placeholderOption": "-- Select Suburb --",
+    "cls": "form-control form-select",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "map",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "row",
+    "cls": "row",
+    "cols": [
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "latitude",
+        "label": "Latitude",
+        "req": true,
+        "type": "number",
+        "step": "any",
+        "cls": "form-control",
+        "wrap": "mb-3"
+       }
+      ]
+     },
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "longitude",
+        "label": "Longitude",
+        "req": true,
+        "type": "number",
+        "step": "any",
+        "cls": "form-control",
+        "wrap": "mb-3"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "html",
+    "tag": "h6",
+    "cls": "fw-bold text-secondary mt-4 mb-3",
+    "html": "Specifications"
+   },
+   {
+    "t": "row",
+    "cls": "row",
+    "cols": [
+     {
+      "cls": "col-md-4",
+      "items": [
+       {
+        "t": "field",
+        "name": "bedrooms",
+        "label": "Bedrooms",
+        "req": false,
+        "type": "number",
+        "min": "0",
+        "cls": "form-control",
+        "wrap": "mb-3"
+       }
+      ]
+     },
+     {
+      "cls": "col-md-4",
+      "items": [
+       {
+        "t": "field",
+        "name": "bathrooms",
+        "label": "Bathrooms",
+        "req": false,
+        "type": "number",
+        "min": "0",
+        "cls": "form-control",
+        "wrap": "mb-3"
+       }
+      ]
+     },
+     {
+      "cls": "col-md-4",
+      "items": [
+       {
+        "t": "field",
+        "name": "garages",
+        "label": "Garages",
+        "req": false,
+        "type": "number",
+        "min": "0",
+        "cls": "form-control",
+        "wrap": "mb-3"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "row",
+    "cls": "row",
+    "cols": [
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "land_area",
+        "label": "Land Area",
+        "req": false,
+        "type": "number",
+        "step": "0.01",
+        "cls": "form-control",
+        "ph": "0.00",
+        "group": {
+         "unit": {
+          "name": "land_area_unit",
+          "style": "max-width: 100px;",
+          "options": [
+           {
+            "value": "sqm",
+            "label": "sqm"
+           }
+          ]
+         }
+        },
+        "wrap": "mb-3"
+       }
+      ]
+     },
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "building_area",
+        "label": "Building Area",
+        "req": false,
+        "type": "number",
+        "step": "0.01",
+        "cls": "form-control",
+        "ph": "0.00",
+        "group": {
+         "unit": {
+          "name": "building_area_unit",
+          "style": "max-width: 100px;",
+          "options": [
+           {
+            "value": "sqm",
+            "label": "sqm"
+           }
+          ]
+         }
+        },
+        "wrap": "mb-3"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "html",
+    "tag": "h5",
+    "cls": "fw-bold text-secondary mb-3",
+    "html": "Image"
+   },
+   {
+    "t": "field",
+    "name": "image",
+    "label": "Thumbnail/Featured Image (Recommended Size: 740x540 px)",
+    "req": false,
+    "type": "image",
+    "accept": "image/*",
+    "variant": "edit",
+    "current": true,
+    "dropText": "Drag and drop your image here or click to browse",
+    "id": "imageInput1",
+    "ac": "off",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "html",
+    "tag": "h6",
+    "cls": "fw-bold text-secondary mt-4 mb-3",
+    "html": "Status"
+   },
+   {
+    "t": "row",
+    "cls": "row",
+    "cols": [
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "is_active",
+        "type": "switch",
+        "switchLabel": "This property is active",
+        "defaultOn": false,
+        "bare": true,
+        "id": "isActive",
+        "wrap": "mb-3"
+       }
+      ]
+     },
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "is_featured",
+        "type": "switch",
+        "switchLabel": "Mark as featured property",
+        "defaultOn": false,
+        "bare": true,
+        "id": "isFeatured",
+        "wrap": "mb-3"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "buttons",
+    "cls": "d-flex gap-2 mt-4",
+    "submit": "Save Changes",
+    "cancel": null,
+    "submitStyle": null
+   }
+  ]
+ },
+ "about-us/banner-edit": {
+  "pageTitle": "CTA Update",
+  "h1": "Edit Banner",
+  "tips": "<div class=\"row g-3\">\n<div class=\"col-12\">\n<h6 class=\"alert-heading mb-2\">\n[[fa:lightbulb]] Tips for Creating Banner\n                    </h6>\n</div>\n<div class=\"col-md-6\">\n<ul class=\"list-unstyled\">\n<li class=\"mb-2\"><strong>Title:</strong> Keep it short and catchy</li>\n</ul>\n</div>\n<div class=\"col-md-6\">\n<ul class=\"list-unstyled\">\n<li class=\"mb-2\"><strong>Banner Image Size:</strong> Use 1450x600px for best results</li>\n</ul>\n</div>\n</div>",
+  "tipsCls": "alert alert-info alert-dismissible fade show mb-4",
+  "formAttrs": {
+   "autocomplete": "off"
+  },
+  "layout": [
+   {
+    "t": "field",
+    "name": "title",
+    "label": "Title",
+    "req": false,
+    "type": "text",
+    "cls": "form-control",
+    "ph": "Enter banner title",
+    "ac": "off",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "field",
+    "name": "image",
+    "label": "Banner Image",
+    "req": true,
+    "type": "image",
+    "accept": "image/*",
+    "variant": "edit",
+    "current": true,
+    "dropText": "Drag and drop your image here or click to browse",
+    "id": "imageInput1",
+    "ac": "off",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "hr",
+    "cls": "my-4"
+   },
+   {
+    "t": "buttons",
+    "cls": "d-flex gap-2 flex-wrap",
+    "submit": "Save Changes",
+    "cancel": null,
+    "submitStyle": null
+   }
+  ]
+ },
+ "about-us/edit": {
+  "pageTitle": "Slider Update",
+  "h1": "Edit About Us",
+  "tips": "<div class=\"row g-3\">\n<div class=\"col-12\">\n<h6 class=\"alert-heading mb-2\">\n[[fa:lightbulb]] Tips for Creating About Us\n                    </h6>\n</div>\n<div class=\"col-md-6\">\n<ul class=\"list-unstyled\">\n<li class=\"mb-2\"><strong>Title &amp; Subtitle:</strong> Keep it short and catchy</li>\n<li class=\"mb-2\"><strong>Image1(Tall) Size:</strong> Use 300x500px for best results</li>\n</ul>\n</div>\n<div class=\"col-md-6\">\n<ul class=\"list-unstyled\">\n<li class=\"mb-2\"><strong>Image2(Top) Size:</strong> Use 300x260px for best results</li>\n<li class=\"mb-2\"><strong>Image3(Bottom) Size:</strong> Use 300x260px for best results</li>\n</ul>\n</div>\n</div>",
+  "tipsCls": "alert alert-info alert-dismissible fade show mb-4",
+  "formAttrs": {
+   "autocomplete": "off"
+  },
+  "layout": [
+   {
+    "t": "field",
+    "name": "title",
+    "label": "Title",
+    "req": true,
+    "type": "text",
+    "cls": "form-control",
+    "ph": "Enter title",
+    "ac": "off",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "field",
+    "name": "subtitle",
+    "label": "Subtitle",
+    "req": true,
+    "type": "text",
+    "cls": "form-control",
+    "ph": "Enter subtitle",
+    "ac": "off",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "field",
+    "name": "description",
+    "label": "Description",
+    "req": true,
+    "type": "textarea",
+    "rows": 3,
+    "cls": "form-control",
+    "ph": "Enter about description",
+    "ac": "off",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "hr",
+    "cls": "my-4"
+   },
+   {
+    "t": "field",
+    "name": "image1",
+    "label": "Image1(Tall)",
+    "req": false,
+    "type": "image",
+    "accept": "image/*",
+    "variant": "edit",
+    "current": true,
+    "dropText": "Drag and drop your image here or click to browse",
+    "id": "imageInput1",
+    "ac": "off",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "field",
+    "name": "image2",
+    "label": "Image2(Top)",
+    "req": false,
+    "type": "image",
+    "accept": "image/*",
+    "variant": "edit",
+    "current": true,
+    "dropText": "Drag and drop your image here or click to browse",
+    "id": "imageInput2",
+    "ac": "off",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "field",
+    "name": "image3",
+    "label": "Image2(Top)",
+    "req": false,
+    "type": "image",
+    "accept": "image/*",
+    "variant": "edit",
+    "current": true,
+    "dropText": "Drag and drop your image here or click to browse",
+    "id": "imageInput3",
+    "ac": "off",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "hr",
+    "cls": "my-4"
+   },
+   {
+    "t": "field",
+    "name": "market_expertise",
+    "label": "Markect Expertise",
+    "req": true,
+    "type": "textarea",
+    "rows": 3,
+    "cls": "form-control",
+    "ph": "Enter about market expertise",
+    "ac": "off",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "field",
+    "name": "technology_expertise",
+    "label": "Technology Expertise",
+    "req": true,
+    "type": "textarea",
+    "rows": 3,
+    "cls": "form-control",
+    "ph": "Enter about technology expertise",
+    "ac": "off",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "field",
+    "name": "commitment_excellence",
+    "label": "Commitment Excellence",
+    "req": true,
+    "type": "textarea",
+    "rows": 3,
+    "cls": "form-control",
+    "ph": "Enter about commitment excellence",
+    "ac": "off",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "hr",
+    "cls": "my-4"
+   },
+   {
+    "t": "row",
+    "cls": "row",
+    "cols": [
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "button_text",
+        "label": "Button Text",
+        "req": false,
+        "type": "text",
+        "cls": "form-control",
+        "ph": "e.g. Shop Now",
+        "ac": "off",
+        "wrap": "mb-3"
+       }
+      ]
+     },
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "button_link",
+        "label": "Button Link",
+        "req": false,
+        "type": "url",
+        "cls": "form-control",
+        "ph": "https://example.com",
+        "ac": "off",
+        "wrap": "mb-3"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "hr",
+    "cls": "my-4"
+   },
+   {
+    "t": "buttons",
+    "cls": "d-flex gap-2 flex-wrap",
+    "submit": "Save Changes",
+    "cancel": null,
+    "submitStyle": null
+   }
+  ]
+ },
+ "about-us/mission-edit": {
+  "pageTitle": "Slider Update",
+  "h1": "Edit Mission & Vision",
+  "tips": "<div class=\"row g-3\">\n<div class=\"col-12\">\n<h6 class=\"alert-heading mb-2\">\n[[fa:lightbulb]] Tips for Creating Mission &amp; Vision\n                    </h6>\n</div>\n<div class=\"col-md-6\">\n<ul class=\"list-unstyled\">\n<li class=\"mb-2\"><strong>Title &amp; Subtitle:</strong> Keep it short and catchy</li>\n</ul>\n</div>\n<div class=\"col-md-6\">\n<ul class=\"list-unstyled\">\n<li class=\"mb-2\"><strong>Image Size:</strong> Use 700x650px for best results</li>\n</ul>\n</div>\n</div>",
+  "tipsCls": "alert alert-info alert-dismissible fade show mb-4",
+  "formAttrs": {
+   "autocomplete": "off"
+  },
+  "layout": [
+   {
+    "t": "field",
+    "name": "title",
+    "label": "Title",
+    "req": true,
+    "type": "text",
+    "cls": "form-control",
+    "ph": "Enter title",
+    "ac": "off",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "field",
+    "name": "subtitle",
+    "label": "Subtitle",
+    "req": true,
+    "type": "text",
+    "cls": "form-control",
+    "ph": "Enter subtitle",
+    "ac": "off",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "field",
+    "name": "image",
+    "label": "Image",
+    "req": false,
+    "type": "image",
+    "accept": "image/*",
+    "variant": "edit",
+    "current": true,
+    "dropText": "Drag and drop your image here or click to browse",
+    "id": "imageInput1",
+    "ac": "off",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "hr",
+    "cls": "my-4"
+   },
+   {
+    "t": "field",
+    "name": "content",
+    "label": "Content",
+    "req": true,
+    "type": "richtext",
+    "id": "contentId",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "hr",
+    "cls": "my-4"
+   },
+   {
+    "t": "row",
+    "cls": "row",
+    "cols": [
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "button_text",
+        "label": "Button Text",
+        "req": false,
+        "type": "text",
+        "cls": "form-control",
+        "ph": "e.g. Shop Now",
+        "ac": "off",
+        "wrap": "mb-3"
+       }
+      ]
+     },
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "button_link",
+        "label": "Button Link",
+        "req": false,
+        "type": "url",
+        "cls": "form-control",
+        "ph": "https://example.com",
+        "ac": "off",
+        "wrap": "mb-3"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "hr",
+    "cls": "my-4"
+   },
+   {
+    "t": "buttons",
+    "cls": "d-flex gap-2 flex-wrap",
+    "submit": "Save Changes",
+    "cancel": null,
+    "submitStyle": null
+   }
+  ]
+ },
+ "about-us/offer-edit": {
+  "pageTitle": "Slider Update",
+  "h1": "Edit What We Offer",
+  "tips": "<div class=\"row g-3\">\n<div class=\"col-12\">\n<h6 class=\"alert-heading mb-2\">\n[[fa:lightbulb]] Tips for Creating What We Offer\n                    </h6>\n</div>\n<div class=\"col-md-6\">\n<ul class=\"list-unstyled\">\n<li class=\"mb-2\"><strong>Title &amp; Subtitle:</strong> Keep it short and catchy</li>\n</ul>\n</div>\n<div class=\"col-md-6\">\n<ul class=\"list-unstyled\">\n<li class=\"mb-2\"><strong>Image Size:</strong> Use 400x700px for best results</li>\n</ul>\n</div>\n</div>",
+  "tipsCls": "alert alert-info alert-dismissible fade show mb-4",
+  "formAttrs": {
+   "autocomplete": "off"
+  },
+  "layout": [
+   {
+    "t": "field",
+    "name": "title",
+    "label": "Title",
+    "req": true,
+    "type": "text",
+    "cls": "form-control",
+    "ph": "Enter title",
+    "ac": "off",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "field",
+    "name": "subtitle",
+    "label": "Subtitle",
+    "req": true,
+    "type": "text",
+    "cls": "form-control",
+    "ph": "Enter subtitle",
+    "ac": "off",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "hr",
+    "cls": "my-4"
+   },
+   {
+    "t": "field",
+    "name": "image",
+    "label": "Image",
+    "req": false,
+    "type": "image",
+    "accept": "image/*",
+    "variant": "edit",
+    "current": true,
+    "dropText": "Drag and drop your image here or click to browse",
+    "id": "imageInput1",
+    "ac": "off",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "hr",
+    "cls": "my-4"
+   },
+   {
+    "t": "field",
+    "name": "buying_description",
+    "label": "Buying Home Description",
+    "req": true,
+    "type": "textarea",
+    "rows": 3,
+    "cls": "form-control",
+    "ph": "Enter description",
+    "ac": "off",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "row",
+    "cls": "row",
+    "cols": [
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "buying_button_text",
+        "label": "Buying Home Button Text",
+        "req": false,
+        "type": "text",
+        "cls": "form-control",
+        "ph": "e.g. Shop Now",
+        "ac": "off",
+        "wrap": "mb-3"
+       }
+      ]
+     },
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "buying_button_link",
+        "label": "Buying Home Button Link",
+        "req": false,
+        "type": "url",
+        "cls": "form-control",
+        "ph": "https://example.com",
+        "ac": "off",
+        "wrap": "mb-3"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "hr",
+    "cls": "my-4"
+   },
+   {
+    "t": "field",
+    "name": "selling_description",
+    "label": "Selling Home Description",
+    "req": true,
+    "type": "textarea",
+    "rows": 3,
+    "cls": "form-control",
+    "ph": "Enter description",
+    "ac": "off",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "row",
+    "cls": "row",
+    "cols": [
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "selling_button_text",
+        "label": "Selling Home Button Text",
+        "req": false,
+        "type": "text",
+        "cls": "form-control",
+        "ph": "e.g. Shop Now",
+        "ac": "off",
+        "wrap": "mb-3"
+       }
+      ]
+     },
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "selling_button_link",
+        "label": "Selling Home Button Link",
+        "req": false,
+        "type": "url",
+        "cls": "form-control",
+        "ph": "https://example.com",
+        "ac": "off",
+        "wrap": "mb-3"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "hr",
+    "cls": "my-4"
+   },
+   {
+    "t": "field",
+    "name": "renting_description",
+    "label": "Renting Home Description",
+    "req": true,
+    "type": "textarea",
+    "rows": 3,
+    "cls": "form-control",
+    "ph": "Enter description",
+    "ac": "off",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "row",
+    "cls": "row",
+    "cols": [
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "renting_button_text",
+        "label": "Renting Home Button Text",
+        "req": false,
+        "type": "text",
+        "cls": "form-control",
+        "ph": "e.g. Shop Now",
+        "ac": "off",
+        "wrap": "mb-3"
+       }
+      ]
+     },
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "renting_button_link",
+        "label": "Renting Home Button Link",
+        "req": false,
+        "type": "url",
+        "cls": "form-control",
+        "ph": "https://example.com",
+        "ac": "off",
+        "wrap": "mb-3"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "hr",
+    "cls": "my-4"
+   },
+   {
+    "t": "field",
+    "name": "property_description",
+    "label": "Property Management Description",
+    "req": true,
+    "type": "textarea",
+    "rows": 3,
+    "cls": "form-control",
+    "ph": "Enter description",
+    "ac": "off",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "row",
+    "cls": "row",
+    "cols": [
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "property_button_text",
+        "label": "Property Management Button Text",
+        "req": false,
+        "type": "text",
+        "cls": "form-control",
+        "ph": "e.g. Shop Now",
+        "ac": "off",
+        "wrap": "mb-3"
+       }
+      ]
+     },
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "property_button_link",
+        "label": "Property Management Button Link",
+        "req": false,
+        "type": "url",
+        "cls": "form-control",
+        "ph": "https://example.com",
+        "ac": "off",
+        "wrap": "mb-3"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "hr",
+    "cls": "my-4"
+   },
+   {
+    "t": "buttons",
+    "cls": "d-flex gap-2 flex-wrap",
+    "submit": "Save Changes",
+    "cancel": null,
+    "submitStyle": null
+   }
+  ]
+ },
+ "suburb/create": {
+  "pageTitle": "Suburb Create",
+  "h1": "Add New Suburb",
+  "formAttrs": {},
+  "layout": [
+   {
+    "t": "field",
+    "name": "name",
+    "label": "Name",
+    "req": true,
+    "type": "text",
+    "cls": "form-control",
+    "ph": "Enter place name",
+    "ac": "off",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "field",
+    "name": "city",
+    "label": "City",
+    "req": false,
+    "type": "text",
+    "cls": "form-control",
+    "ph": "Enter city name",
+    "ac": "off",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "field",
+    "name": "state_name",
+    "label": "State",
+    "req": true,
+    "type": "text",
+    "cls": "form-control",
+    "ph": "Enter state name",
+    "ac": "off",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "row",
+    "cls": "row",
+    "cols": [
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "postcode",
+        "label": "Postcode",
+        "req": true,
+        "type": "number",
+        "min": "0",
+        "cls": "form-control",
+        "ph": "Example: 3023, 3312",
+        "ac": "off",
+        "wrap": "mb-3"
+       }
+      ]
+     },
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "state_code",
+        "label": "State Code",
+        "req": true,
+        "type": "text",
+        "cls": "form-control",
+        "ph": "Example: VIC, NSW",
+        "ac": "off",
+        "wrap": "mb-3"
+       }
+      ]
+     },
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "latitude",
+        "label": "Latitude",
+        "req": false,
+        "type": "text",
+        "cls": "form-control",
+        "ph": "Enter latitude",
+        "ac": "off",
+        "wrap": "mb-3"
+       }
+      ]
+     },
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "longitude",
+        "label": "Longitude",
+        "req": false,
+        "type": "text",
+        "cls": "form-control",
+        "ph": "Enter longitude",
+        "ac": "off",
+        "wrap": "mb-3"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "hr",
+    "cls": "my-4"
+   },
+   {
+    "t": "buttons",
+    "cls": "d-flex gap-2",
+    "submit": "Save Suburb",
+    "cancel": "Cancel",
+    "submitStyle": null
+   }
+  ]
+ },
+ "suburb/edit": {
+  "pageTitle": "Suburb Edit",
+  "h1": "Edit Suburb",
+  "formAttrs": {},
+  "layout": [
+   {
+    "t": "field",
+    "name": "name",
+    "label": "Name",
+    "req": true,
+    "type": "text",
+    "cls": "form-control",
+    "ph": "Enter place name",
+    "ac": "off",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "field",
+    "name": "city",
+    "label": "City",
+    "req": false,
+    "type": "text",
+    "cls": "form-control",
+    "ph": "Enter city name",
+    "ac": "off",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "field",
+    "name": "state_name",
+    "label": "State",
+    "req": true,
+    "type": "text",
+    "cls": "form-control",
+    "ph": "Enter state name",
+    "ac": "off",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "row",
+    "cls": "row",
+    "cols": [
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "postcode",
+        "label": "Postcode",
+        "req": true,
+        "type": "number",
+        "min": "0",
+        "cls": "form-control",
+        "ph": "Example: 3023, 3312",
+        "ac": "off",
+        "wrap": "mb-3"
+       }
+      ]
+     },
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "state_code",
+        "label": "State Code",
+        "req": true,
+        "type": "text",
+        "cls": "form-control",
+        "ph": "Example: VIC, NSW",
+        "ac": "off",
+        "wrap": "mb-3"
+       }
+      ]
+     },
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "latitude",
+        "label": "Latitude",
+        "req": false,
+        "type": "text",
+        "cls": "form-control",
+        "ph": "Enter latitude",
+        "ac": "off",
+        "wrap": "mb-3"
+       }
+      ]
+     },
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "longitude",
+        "label": "Longitude",
+        "req": false,
+        "type": "text",
+        "cls": "form-control",
+        "ph": "Enter longitude",
+        "ac": "off",
+        "wrap": "mb-3"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "hr",
+    "cls": "my-4"
+   },
+   {
+    "t": "buttons",
+    "cls": "d-flex gap-2",
+    "submit": "Save Changes",
+    "cancel": null,
+    "submitStyle": null
+   }
+  ]
+ },
+ "suburb/index": {
+  "pageTitle": "Suburb List",
+  "h1": "Suburbs",
+  "head": {
+   "cls": "d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-4 gap-3",
+   "h1cls": "fs-3 fw-bold text-dark m-0",
+   "back": null
+  },
+  "formAttrs": {},
+  "layout": [
+   {
+    "t": "buttons",
+    "cls": null,
+    "submit": "",
+    "cancel": null,
+    "submitStyle": null
+   }
+  ],
+  "list": {
+   "cardTitle": "All Suburbs",
+   "addText": "Add Suburb",
+   "ths": [
+    {
+     "html": "SL No.",
+     "cls": "fw-bold text-dark",
+     "style": "width: 60px;"
+    },
+    {
+     "html": "Name",
+     "cls": "fw-bold text-dark",
+     "style": null
+    },
+    {
+     "html": "City",
+     "cls": "fw-bold text-dark",
+     "style": null
+    },
+    {
+     "html": "State",
+     "cls": "fw-bold text-dark",
+     "style": null
+    },
+    {
+     "html": "State Code",
+     "cls": "fw-bold text-dark",
+     "style": null
+    },
+    {
+     "html": "Postcode",
+     "cls": "fw-bold text-dark",
+     "style": null
+    },
+    {
+     "html": "Actions",
+     "cls": "fw-bold text-dark",
+     "style": "width: 100px;"
+    }
+   ],
+   "tableCls": "table table-bordered mb-0",
+   "theadCls": "table-light",
+   "emptyAttrs": "colspan=\"7\" class=\"text-center text-muted py-4\"",
+   "empty": "No suburbs found",
+   "footer": true
+  }
+ },
+ "home/about-section-edit": {
+  "pageTitle": "Slider Update",
+  "h1": "Edit About Section",
+  "tips": "<div class=\"row g-3\">\n<div class=\"col-12\">\n<h6 class=\"alert-heading mb-2\">\n[[fa:lightbulb]] Tips for Creating About Section\n                    </h6>\n</div>\n<div class=\"col-md-6\">\n<ul class=\"list-unstyled\">\n<li class=\"mb-2\"><strong>Title &amp; Subtitle:</strong> Keep it short and catchy</li>\n<li class=\"mb-2\"><strong>Background Image Size:</strong> Use 550x550px for best results</li>\n</ul>\n</div>\n<div class=\"col-md-6\">\n<ul class=\"list-unstyled\">\n<li class=\"mb-2\"><strong>Overlay Image Size:</strong> Use 450x250 for best results</li>\n<li class=\"mb-2\"><strong>Image Format:</strong> JPG or PNG recommended</li>\n</ul>\n</div>\n</div>",
+  "tipsCls": "alert alert-info alert-dismissible fade show mb-4",
+  "formAttrs": {
+   "autocomplete": "off"
+  },
+  "layout": [
+   {
+    "t": "field",
+    "name": "title",
+    "label": "Title",
+    "req": true,
+    "type": "text",
+    "cls": "form-control",
+    "ph": "Enter about title",
+    "ac": "off",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "field",
+    "name": "subtitle",
+    "label": "Subtitle",
+    "req": true,
+    "type": "text",
+    "cls": "form-control",
+    "ph": "Enter about subtitle",
+    "ac": "off",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "field",
+    "name": "description",
+    "label": "Description",
+    "req": true,
+    "type": "textarea",
+    "rows": 3,
+    "cls": "form-control",
+    "ph": "Enter about description",
+    "ac": "off",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "field",
+    "name": "background_image",
+    "label": "Background Image",
+    "req": false,
+    "type": "image",
+    "accept": "image/*",
+    "variant": "edit",
+    "current": true,
+    "dropText": "Drag and drop your image here or click to browse",
+    "id": "imageInput1",
+    "ac": "off",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "field",
+    "name": "overlay_image",
+    "label": "Overlay Image",
+    "req": false,
+    "type": "image",
+    "accept": "image/*",
+    "variant": "edit",
+    "current": true,
+    "dropText": "Drag and drop your image here or click to browse",
+    "id": "imageInput2",
+    "ac": "off",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "hr",
+    "cls": "my-4"
+   },
+   {
+    "t": "row",
+    "cls": "row",
+    "cols": [
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "no_of_property_sold",
+        "label": "No of propery sold",
+        "req": false,
+        "type": "number",
+        "cls": "form-control",
+        "ac": "off",
+        "wrap": "mb-3"
+       }
+      ]
+     },
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "no_of_happy_client",
+        "label": "No of happy clients",
+        "req": false,
+        "type": "number",
+        "cls": "form-control",
+        "ac": "off",
+        "wrap": "mb-3"
+       }
+      ]
+     },
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "satisfaction_rate",
+        "label": "Clients satisfaction Rate",
+        "req": false,
+        "type": "number",
+        "cls": "form-control",
+        "ac": "off",
+        "wrap": "mb-3"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "hr",
+    "cls": "my-4"
+   },
+   {
+    "t": "row",
+    "cls": "row",
+    "cols": [
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "button_text",
+        "label": "Button Text",
+        "req": false,
+        "type": "text",
+        "cls": "form-control",
+        "ph": "e.g. Shop Now",
+        "ac": "off",
+        "wrap": "mb-3"
+       }
+      ]
+     },
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "button_link",
+        "label": "Button Link",
+        "req": false,
+        "type": "url",
+        "cls": "form-control",
+        "ph": "https://example.com",
+        "ac": "off",
+        "wrap": "mb-3"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "hr",
+    "cls": "my-4"
+   },
+   {
+    "t": "buttons",
+    "cls": "d-flex gap-2 flex-wrap",
+    "submit": "Save Changes",
+    "cancel": null,
+    "submitStyle": null
+   }
+  ]
+ },
+ "home/best-featured-item-edit": {
+  "pageTitle": "CTA Update",
+  "h1": "Edit Best Featured Item",
+  "tips": "<div class=\"row g-3\">\n<div class=\"col-12\">\n<h6 class=\"alert-heading mb-2\">\n[[fa:lightbulb]] Tips for Creating Best Featured Item\n                    </h6>\n</div>\n<div class=\"col-md-6\">\n<ul class=\"list-unstyled\">\n<li class=\"mb-2\"><strong>Title &amp; Description:</strong> Keep it short and catchy</li>\n</ul>\n</div>\n<div class=\"col-md-6\">\n<ul class=\"list-unstyled\">\n<li class=\"mb-2\"><strong>Background Image Size:</strong> Use 1450x450px for best results</li>\n</ul>\n</div>\n</div>",
+  "tipsCls": "alert alert-info alert-dismissible fade show mb-4",
+  "formAttrs": {
+   "autocomplete": "off"
+  },
+  "layout": [
+   {
+    "t": "field",
+    "name": "title",
+    "label": "Title",
+    "req": true,
+    "type": "text",
+    "cls": "form-control",
+    "ph": "Enter cta title",
+    "ac": "off",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "field",
+    "name": "subtitle",
+    "label": "Subtitle",
+    "req": true,
+    "type": "text",
+    "cls": "form-control",
+    "id": "title",
+    "ph": "Enter subtitle",
+    "ac": "off",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "field",
+    "name": "description",
+    "label": "Short Description",
+    "req": true,
+    "type": "textarea",
+    "rows": 3,
+    "cls": "form-control",
+    "ph": "Enter cta description",
+    "ac": "off",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "field",
+    "name": "image",
+    "label": "Background Image",
+    "req": false,
+    "type": "image",
+    "accept": "image/*",
+    "variant": "edit",
+    "current": true,
+    "dropText": "Drag and drop your image here or click to browse",
+    "id": "imageInput1",
+    "ac": "off",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "hr",
+    "cls": "my-4"
+   },
+   {
+    "t": "row",
+    "cls": "row",
+    "cols": [
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "button_text",
+        "label": "Button Text",
+        "req": false,
+        "type": "text",
+        "cls": "form-control",
+        "ph": "e.g. Shop Now",
+        "ac": "off",
+        "wrap": "mb-3"
+       }
+      ]
+     },
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "button_link",
+        "label": "Button Link",
+        "req": false,
+        "type": "url",
+        "cls": "form-control",
+        "ph": "https://example.com",
+        "ac": "off",
+        "wrap": "mb-3"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "hr",
+    "cls": "my-4"
+   },
+   {
+    "t": "buttons",
+    "cls": "d-flex gap-2 flex-wrap",
+    "submit": "Save Changes",
+    "cancel": null,
+    "submitStyle": null
+   }
+  ]
+ },
+ "home/community-item-create": {
+  "pageTitle": "Giving Priority Create",
+  "h1": "Add Giving Priority",
+  "tips": "<div class=\"row g-3\">\n<div class=\"col-12\">\n<h6 class=\"alert-heading mb-2\">\n[[fa:lightbulb]] Tips for Giving Priorities\n                    </h6>\n</div>\n<div class=\"col-md-6\">\n<ul class=\"list-unstyled\">\n<li class=\"mb-2\"><strong>Logo Format:</strong> PNG with a transparent background works best</li>\n<li class=\"mb-2\"><strong>Title:</strong> Optional, shown under the logo</li>\n</ul>\n</div>\n<div class=\"col-md-6\">\n<ul class=\"list-unstyled\">\n<li class=\"mb-2\"><strong>Link:</strong> Optional, the logo opens this website in a new tab</li>\n<li class=\"mb-2\"><strong>Sort Order:</strong> Lower number = appears first</li>\n</ul>\n</div>\n</div>",
+  "tipsCls": "alert alert-info alert-dismissible fade show mb-4",
+  "formAttrs": {
+   "autocomplete": "off"
+  },
+  "layout": [
+   {
+    "t": "field",
+    "name": "image",
+    "label": "Logo",
+    "req": true,
+    "type": "image",
+    "accept": "image/*",
+    "variant": "edit",
+    "current": false,
+    "dropText": "Drag and drop your logo here or click to browse",
+    "id": "imageInput",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "field",
+    "name": "title",
+    "label": "Title",
+    "req": false,
+    "type": "text",
+    "cls": "form-control",
+    "ph": "e.g. Safe Housing",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "field",
+    "name": "link",
+    "label": "Link",
+    "req": false,
+    "type": "url",
+    "cls": "form-control",
+    "ph": "https://example.com",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "hr",
+    "cls": "my-4"
+   },
+   {
+    "t": "row",
+    "cls": "row",
+    "cols": [
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "sort_order",
+        "label": "Display Order",
+        "req": false,
+        "type": "number",
+        "min": "0",
+        "cls": "form-control",
+        "help": "Lower number appears first",
+        "wrap": "mb-3"
+       }
+      ]
+     },
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "is_active",
+        "label": "Status",
+        "req": false,
+        "type": "switch",
+        "switchLabel": "Active (Show on website)",
+        "defaultOn": true,
+        "id": "isActive",
+        "wrap": "mb-3"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "hr",
+    "cls": "my-4"
+   },
+   {
+    "t": "buttons",
+    "cls": "d-flex gap-2 flex-wrap",
+    "submit": "Save",
+    "cancel": "Cancel",
+    "submitStyle": null
+   }
+  ]
+ },
+ "home/community-item-edit": {
+  "pageTitle": "Giving Priority Update",
+  "h1": "Edit Giving Priority",
+  "tips": "<div class=\"row g-3\">\n<div class=\"col-12\">\n<h6 class=\"alert-heading mb-2\">\n[[fa:lightbulb]] Tips for Giving Priorities\n                    </h6>\n</div>\n<div class=\"col-md-6\">\n<ul class=\"list-unstyled\">\n<li class=\"mb-2\"><strong>Logo Format:</strong> PNG with a transparent background works best</li>\n<li class=\"mb-2\"><strong>Title:</strong> Optional, shown under the logo</li>\n</ul>\n</div>\n<div class=\"col-md-6\">\n<ul class=\"list-unstyled\">\n<li class=\"mb-2\"><strong>Link:</strong> Optional, the logo opens this website in a new tab</li>\n<li class=\"mb-2\"><strong>Sort Order:</strong> Lower number = appears first</li>\n</ul>\n</div>\n</div>",
+  "tipsCls": "alert alert-info alert-dismissible fade show mb-4",
+  "formAttrs": {
+   "autocomplete": "off"
+  },
+  "layout": [
+   {
+    "t": "field",
+    "name": "image",
+    "label": "Logo",
+    "req": false,
+    "type": "image",
+    "accept": "image/*",
+    "variant": "edit",
+    "current": true,
+    "dropText": "Drag and drop your logo here or click to browse",
+    "id": "imageInput",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "field",
+    "name": "title",
+    "label": "Title",
+    "req": false,
+    "type": "text",
+    "cls": "form-control",
+    "ph": "e.g. Safe Housing",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "field",
+    "name": "link",
+    "label": "Link",
+    "req": false,
+    "type": "url",
+    "cls": "form-control",
+    "ph": "https://example.com",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "hr",
+    "cls": "my-4"
+   },
+   {
+    "t": "row",
+    "cls": "row",
+    "cols": [
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "sort_order",
+        "label": "Display Order",
+        "req": false,
+        "type": "number",
+        "min": "0",
+        "cls": "form-control",
+        "help": "Lower number appears first",
+        "wrap": "mb-3"
+       }
+      ]
+     },
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "is_active",
+        "label": "Status",
+        "req": false,
+        "type": "switch",
+        "switchLabel": "Active (Show on website)",
+        "defaultOn": false,
+        "id": "isActive",
+        "wrap": "mb-3"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "hr",
+    "cls": "my-4"
+   },
+   {
+    "t": "buttons",
+    "cls": "d-flex gap-2 flex-wrap",
+    "submit": "Save Changes",
+    "cancel": "Cancel",
+    "submitStyle": null
+   }
+  ]
+ },
+ "home/community-section-edit": {
+  "pageTitle": "Community Section Update",
+  "h1": "Edit Community Section",
+  "tips": "<div class=\"row g-3\">\n<div class=\"col-12\">\n<h6 class=\"alert-heading mb-2\">\n[[fa:lightbulb]] Tips for the Community Section\n                    </h6>\n</div>\n<div class=\"col-md-6\">\n<ul class=\"list-unstyled\">\n<li class=\"mb-2\"><strong>Position:</strong> Shown on the home page, after the team section</li>\n<li class=\"mb-2\"><strong>Empty fields:</strong> Any text left empty is simply not shown</li>\n</ul>\n</div>\n<div class=\"col-md-6\">\n<ul class=\"list-unstyled\">\n<li class=\"mb-2\"><strong>Giving Priorities:</strong> Shown under the text, in display order</li>\n<li class=\"mb-2\"><strong>Priorities Heading:</strong> Only shown while at least one priority is active</li>\n</ul>\n</div>\n</div>",
+  "tipsCls": "alert alert-info alert-dismissible fade show mb-4",
+  "formAttrs": {
+   "autocomplete": "off"
+  },
+  "layout": [
+   {
+    "t": "field",
+    "name": "is_active",
+    "label": "Status",
+    "req": false,
+    "type": "switch",
+    "switchLabel": "Active (Show this section on the home page)",
+    "defaultOn": false,
+    "id": "isActive",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "field",
+    "name": "eyebrow",
+    "label": "Small Top Text",
+    "req": false,
+    "type": "text",
+    "cls": "form-control",
+    "ph": "e.g. KB ADVISORY GROUP | KB REALTY",
+    "ac": "off",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "field",
+    "name": "title",
+    "label": "Title",
+    "req": true,
+    "type": "text",
+    "cls": "form-control",
+    "ph": "Enter section title",
+    "ac": "off",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "field",
+    "name": "subtitle",
+    "label": "Subtitle",
+    "req": false,
+    "type": "text",
+    "cls": "form-control",
+    "ph": "Enter section subtitle",
+    "ac": "off",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "field",
+    "name": "description",
+    "label": "Short Description",
+    "req": false,
+    "type": "textarea",
+    "rows": 3,
+    "cls": "form-control",
+    "ph": "Enter section description",
+    "ac": "off",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "field",
+    "name": "items_heading",
+    "label": "Giving Priorities Heading",
+    "req": false,
+    "type": "text",
+    "cls": "form-control",
+    "ph": "e.g. Our Community Giving Priorities",
+    "ac": "off",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "hr",
+    "cls": "my-4"
+   },
+   {
+    "t": "buttons",
+    "cls": "d-flex gap-2 flex-wrap",
+    "submit": "Save Changes",
+    "cancel": null,
+    "submitStyle": null
+   }
+  ],
+  "list": {
+   "cardTitle": "All Giving Priorities",
+   "addText": "Add Giving Priority",
+   "ths": [
+    {
+     "html": "SL No.",
+     "cls": "fw-bold text-dark",
+     "style": "width: 60px;"
+    },
+    {
+     "html": "Logo",
+     "cls": "fw-bold text-dark",
+     "style": "width: 120px;"
+    },
+    {
+     "html": "Title",
+     "cls": "fw-bold text-dark",
+     "style": null
+    },
+    {
+     "html": "Link",
+     "cls": "fw-bold text-dark",
+     "style": null
+    },
+    {
+     "html": "Status",
+     "cls": "fw-bold text-dark",
+     "style": "width: 90px;"
+    },
+    {
+     "html": "Order",
+     "cls": "fw-bold text-dark",
+     "style": "width: 70px;"
+    },
+    {
+     "html": "Actions",
+     "cls": "fw-bold text-dark",
+     "style": "width: 100px;"
+    }
+   ],
+   "tableCls": "table table-bordered mb-0",
+   "theadCls": "table-light",
+   "emptyAttrs": "colspan=\"7\" class=\"text-center text-muted py-4\"",
+   "empty": "No giving priorities yet. Add one once its logo is available.",
+   "footer": false
+  }
+ },
+ "home/featured-property-create": {
+  "pageTitle": "Add Featured Property",
+  "h1": "Add Featured Property",
+  "formAttrs": {},
+  "layout": [
+   {
+    "t": "field",
+    "name": "property_id",
+    "label": "Property",
+    "req": true,
+    "type": "select",
+    "placeholderOption": "Select Property",
+    "cls": "form-select",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "row",
+    "cls": "row",
+    "cols": [
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "sort_order",
+        "label": "Display Order",
+        "req": false,
+        "type": "number",
+        "min": "0",
+        "cls": "form-control",
+        "wrap": "mb-3"
+       }
+      ]
+     },
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "is_active",
+        "label": "Status",
+        "req": false,
+        "type": "switch",
+        "switchLabel": "Active",
+        "defaultOn": true,
+        "id": "isActive",
+        "wrap": "mb-3"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "hr",
+    "cls": "my-4"
+   },
+   {
+    "t": "buttons",
+    "cls": "d-flex gap-2",
+    "submit": "Save Featured Property",
+    "cancel": "Cancel",
+    "submitStyle": null
+   }
+  ]
+ },
+ "home/featured-property-edit": {
+  "pageTitle": "Edit Featured Property",
+  "h1": "Edit Featured Property",
+  "formAttrs": {},
+  "layout": [
+   {
+    "t": "field",
+    "name": "property_id",
+    "label": "Property",
+    "req": true,
+    "type": "select",
+    "placeholderOption": "Select Property",
+    "cls": "form-select",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "row",
+    "cls": "row",
+    "cols": [
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "sort_order",
+        "label": "Display Order",
+        "req": false,
+        "type": "number",
+        "min": "0",
+        "cls": "form-control",
+        "wrap": "mb-3"
+       }
+      ]
+     },
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "is_active",
+        "label": "Status",
+        "req": false,
+        "type": "switch",
+        "switchLabel": "Active",
+        "defaultOn": false,
+        "id": "isActive",
+        "wrap": "mb-3"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "hr",
+    "cls": "my-4"
+   },
+   {
+    "t": "buttons",
+    "cls": "d-flex gap-2",
+    "submit": "Save Changes",
+    "cancel": "Cancel",
+    "submitStyle": null
+   }
+  ]
+ },
+ "home/featured-property-index": {
+  "pageTitle": "Featured Property List",
+  "h1": "Featured Property",
+  "head": {
+   "cls": "d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-4 gap-3",
+   "h1cls": "fs-3 fw-bold text-dark m-0",
+   "back": null
+  },
+  "formAttrs": {},
+  "layout": [
+   {
+    "t": "buttons",
+    "cls": null,
+    "submit": "",
+    "cancel": null,
+    "submitStyle": null
+   }
+  ],
+  "list": {
+   "cardTitle": "All Featured Properties",
+   "addText": "Add Featured Property",
+   "ths": [
+    {
+     "html": "SL No.",
+     "cls": "",
+     "style": "width: 70px;"
+    },
+    {
+     "html": "Property",
+     "cls": "",
+     "style": null
+    },
+    {
+     "html": "Listing Type",
+     "cls": "",
+     "style": "width: 120px;"
+    },
+    {
+     "html": "Price",
+     "cls": "",
+     "style": "width: 130px;"
+    },
+    {
+     "html": "Order",
+     "cls": "",
+     "style": "width: 110px;"
+    },
+    {
+     "html": "Status",
+     "cls": "",
+     "style": "width: 100px;"
+    },
+    {
+     "html": "Actions",
+     "cls": "",
+     "style": "width: 120px;"
+    }
+   ],
+   "tableCls": "table table-bordered mb-0",
+   "theadCls": "table-light",
+   "emptyAttrs": "colspan=\"7\" class=\"text-center text-muted py-4\"",
+   "empty": "No featured properties found",
+   "footer": true
+  }
+ },
+ "home/footer-cta-edit": {
+  "pageTitle": "CTA Update",
+  "h1": "Edit Footer CTA",
+  "tips": "<div class=\"row g-3\">\n<div class=\"col-12\">\n<h6 class=\"alert-heading mb-2\">\n[[fa:lightbulb]] Tips for Creating CTA Section\n                    </h6>\n</div>\n<div class=\"col-md-6\">\n<ul class=\"list-unstyled\">\n<li class=\"mb-2\"><strong>Title &amp; Description:</strong> Keep it short and catchy</li>\n</ul>\n</div>\n<div class=\"col-md-6\">\n<ul class=\"list-unstyled\">\n<li class=\"mb-2\"><strong>Background Image Size:</strong> Use 1300x300px for best results</li>\n</ul>\n</div>\n</div>",
+  "tipsCls": "alert alert-info alert-dismissible fade show mb-4",
+  "formAttrs": {
+   "autocomplete": "off"
+  },
+  "layout": [
+   {
+    "t": "field",
+    "name": "title",
+    "label": "Title",
+    "req": true,
+    "type": "text",
+    "cls": "form-control",
+    "ph": "Enter cta title",
+    "ac": "off",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "field",
+    "name": "description",
+    "label": "Short Description",
+    "req": true,
+    "type": "textarea",
+    "rows": 3,
+    "cls": "form-control",
+    "ph": "Enter cta description",
+    "ac": "off",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "field",
+    "name": "image",
+    "label": "Background Image",
+    "req": false,
+    "type": "image",
+    "accept": "image/*",
+    "variant": "edit",
+    "current": true,
+    "dropText": "Drag and drop your image here or click to browse",
+    "id": "imageInput1",
+    "ac": "off",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "hr",
+    "cls": "my-4"
+   },
+   {
+    "t": "row",
+    "cls": "row",
+    "cols": [
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "button_text",
+        "label": "Button Text",
+        "req": false,
+        "type": "text",
+        "cls": "form-control",
+        "ph": "e.g. Shop Now",
+        "ac": "off",
+        "wrap": "mb-3"
+       }
+      ]
+     },
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "button_link",
+        "label": "Button Link",
+        "req": false,
+        "type": "url",
+        "cls": "form-control",
+        "ph": "https://example.com",
+        "ac": "off",
+        "wrap": "mb-3"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "hr",
+    "cls": "my-4"
+   },
+   {
+    "t": "buttons",
+    "cls": "d-flex gap-2 flex-wrap",
+    "submit": "Save Changes",
+    "cancel": null,
+    "submitStyle": null
+   }
+  ]
+ },
+ "home/hero-slider-create": {
+  "pageTitle": "Slider Create",
+  "h1": "Add New Hero Slider",
+  "tips": "<div class=\"row g-3\">\n<div class=\"col-12\">\n<h6 class=\"alert-heading mb-2\">\n[[fa:lightbulb]] Tips for Creating Hero Sliders\n                    </h6>\n</div>\n<div class=\"col-md-6\">\n<ul class=\"list-unstyled\">\n<li class=\"mb-2\"><strong>Image Size:</strong> Use 1920x600px or 1600x500px for best results</li>\n<li class=\"mb-2\"><strong>Image Format:</strong> JPG or PNG recommended</li>\n<li class=\"mb-2\"><strong>Title &amp; Subtitle:</strong> Keep it short and catchy</li>\n</ul>\n</div>\n<div class=\"col-md-6\">\n<ul class=\"list-unstyled\">\n<li class=\"mb-2\"><strong>Buttons:</strong> Primary button for main action, Secondary for alternative</li>\n<li class=\"mb-2\"><strong>Sort Order:</strong> Lower number = appears first on home page</li>\n<li class=\"mb-2\"><strong>Active:</strong> Check to show this slider on website</li>\n</ul>\n</div>\n</div>",
+  "tipsCls": "alert alert-info alert-dismissible fade show mb-4",
+  "formAttrs": {},
+  "layout": [
+   {
+    "t": "field",
+    "name": "title",
+    "label": "Title",
+    "req": true,
+    "type": "text",
+    "cls": "form-control",
+    "ph": "Enter slider title",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "field",
+    "name": "subtitle",
+    "label": "Subtitle",
+    "req": true,
+    "type": "text",
+    "cls": "form-control",
+    "ph": "Enter slider subtitle",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "field",
+    "name": "image",
+    "label": "Image",
+    "req": true,
+    "type": "image",
+    "accept": "image/*",
+    "variant": "create",
+    "current": false,
+    "dropText": "Drag and drop your image here or click to browse",
+    "id": "imageInput",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "hr",
+    "cls": "my-4"
+   },
+   {
+    "t": "row",
+    "cls": "row",
+    "cols": [
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "primary_button_text",
+        "label": "Primary Button Text",
+        "req": false,
+        "type": "text",
+        "cls": "form-control",
+        "ph": "e.g. Shop Now",
+        "wrap": "mb-3"
+       }
+      ]
+     },
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "primary_button_link",
+        "label": "Primary Button Link",
+        "req": false,
+        "type": "url",
+        "cls": "form-control",
+        "ph": "https://example.com",
+        "wrap": "mb-3"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "row",
+    "cls": "row",
+    "cols": [
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "secondary_button_text",
+        "label": "Secondary Button Text",
+        "req": false,
+        "type": "text",
+        "cls": "form-control",
+        "ph": "e.g. Learn More",
+        "wrap": "mb-3"
+       }
+      ]
+     },
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "secondary_button_link",
+        "label": "Secondary Button Link",
+        "req": false,
+        "type": "url",
+        "cls": "form-control",
+        "ph": "https://example.com",
+        "wrap": "mb-3"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "hr",
+    "cls": "my-4"
+   },
+   {
+    "t": "row",
+    "cls": "row",
+    "cols": [
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "sort_order",
+        "label": "Display Order",
+        "req": false,
+        "type": "number",
+        "min": "0",
+        "cls": "form-control",
+        "help": "Lower number appears first",
+        "wrap": "mb-3"
+       }
+      ]
+     },
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "is_active",
+        "label": "Status",
+        "req": false,
+        "type": "switch",
+        "switchLabel": "Active (Show on website)",
+        "defaultOn": true,
+        "id": "isActive",
+        "wrap": "mb-3"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "hr",
+    "cls": "my-4"
+   },
+   {
+    "t": "buttons",
+    "cls": "d-flex gap-2",
+    "submit": "Save Slider",
+    "cancel": "Cancel",
+    "submitStyle": "background-color: #1A47FB;"
+   }
+  ]
+ },
+ "home/hero-slider-edit": {
+  "pageTitle": "Slider Update",
+  "h1": "Edit Hero Slider",
+  "tips": "<div class=\"row g-3\">\n<div class=\"col-12\">\n<h6 class=\"alert-heading mb-2\">\n[[fa:lightbulb]] Tips for Creating Hero Sliders\n                    </h6>\n</div>\n<div class=\"col-md-6\">\n<ul class=\"list-unstyled\">\n<li class=\"mb-2\"><strong>Image Size:</strong> Use 1920x600px or 1600x500px for best results</li>\n<li class=\"mb-2\"><strong>Image Format:</strong> JPG or PNG recommended</li>\n<li class=\"mb-2\"><strong>Title &amp; Subtitle:</strong> Keep it short and catchy</li>\n</ul>\n</div>\n<div class=\"col-md-6\">\n<ul class=\"list-unstyled\">\n<li class=\"mb-2\"><strong>Buttons:</strong> Primary button for main action, Secondary for alternative</li>\n<li class=\"mb-2\"><strong>Sort Order:</strong> Lower number = appears first on home page</li>\n<li class=\"mb-2\"><strong>Active:</strong> Check to show this slider on website</li>\n</ul>\n</div>\n</div>",
+  "tipsCls": "alert alert-info alert-dismissible fade show mb-4",
+  "formAttrs": {},
+  "layout": [
+   {
+    "t": "field",
+    "name": "title",
+    "label": "Title",
+    "req": true,
+    "type": "text",
+    "cls": "form-control",
+    "ph": "Enter slider title",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "field",
+    "name": "subtitle",
+    "label": "Subtitle",
+    "req": true,
+    "type": "text",
+    "cls": "form-control",
+    "ph": "Enter slider subtitle",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "field",
+    "name": "image",
+    "label": "Image",
+    "req": false,
+    "type": "image",
+    "accept": "image/*",
+    "variant": "edit",
+    "current": true,
+    "dropText": "Drag and drop your image here or click to browse",
+    "id": "imageInput",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "hr",
+    "cls": "my-4"
+   },
+   {
+    "t": "row",
+    "cls": "row",
+    "cols": [
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "primary_button_text",
+        "label": "Primary Button Text",
+        "req": false,
+        "type": "text",
+        "cls": "form-control",
+        "ph": "e.g. Shop Now",
+        "wrap": "mb-3"
+       }
+      ]
+     },
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "primary_button_link",
+        "label": "Primary Button Link",
+        "req": false,
+        "type": "url",
+        "cls": "form-control",
+        "ph": "https://example.com",
+        "wrap": "mb-3"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "row",
+    "cls": "row",
+    "cols": [
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "secondary_button_text",
+        "label": "Secondary Button Text",
+        "req": false,
+        "type": "text",
+        "cls": "form-control",
+        "ph": "e.g. Learn More",
+        "wrap": "mb-3"
+       }
+      ]
+     },
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "secondary_button_link",
+        "label": "Secondary Button Link",
+        "req": false,
+        "type": "url",
+        "cls": "form-control",
+        "ph": "https://example.com",
+        "wrap": "mb-3"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "hr",
+    "cls": "my-4"
+   },
+   {
+    "t": "row",
+    "cls": "row",
+    "cols": [
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "sort_order",
+        "label": "Display Order",
+        "req": false,
+        "type": "number",
+        "min": "0",
+        "cls": "form-control",
+        "help": "Lower number appears first",
+        "wrap": "mb-3"
+       }
+      ]
+     },
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "is_active",
+        "label": "Status",
+        "req": false,
+        "type": "switch",
+        "switchLabel": "Active (Show on website)",
+        "defaultOn": false,
+        "id": "isActive",
+        "wrap": "mb-3"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "hr",
+    "cls": "my-4"
+   },
+   {
+    "t": "buttons",
+    "cls": "d-flex gap-2 flex-wrap",
+    "submit": "Save Changes",
+    "cancel": "Cancel",
+    "submitStyle": null
+   }
+  ]
+ },
+ "home/hero-slider-index": {
+  "pageTitle": "Slider List",
+  "h1": "Hero Sliders",
+  "head": {
+   "cls": "d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-4 gap-3",
+   "h1cls": "fs-3 fw-bold text-dark m-0",
+   "back": null
+  },
+  "formAttrs": {},
+  "layout": [
+   {
+    "t": "buttons",
+    "cls": null,
+    "submit": "",
+    "cancel": null,
+    "submitStyle": null
+   }
+  ],
+  "list": {
+   "cardTitle": "All Hero Sliders",
+   "addText": "Add Slider",
+   "ths": [
+    {
+     "html": "SL No.",
+     "cls": "fw-bold text-dark",
+     "style": "width: 60px;"
+    },
+    {
+     "html": "Title",
+     "cls": "fw-bold text-dark",
+     "style": null
+    },
+    {
+     "html": "Image",
+     "cls": "fw-bold text-dark",
+     "style": "width: 100px;"
+    },
+    {
+     "html": "Status",
+     "cls": "fw-bold text-dark",
+     "style": "width: 90px;"
+    },
+    {
+     "html": "Order",
+     "cls": "fw-bold text-dark",
+     "style": "width: 70px;"
+    },
+    {
+     "html": "Actions",
+     "cls": "fw-bold text-dark",
+     "style": "width: 100px;"
+    }
+   ],
+   "tableCls": "table table-bordered mb-0",
+   "theadCls": "table-light",
+   "emptyAttrs": "colspan=\"6\" class=\"text-center text-muted py-4\"",
+   "empty": "No hero sliders found",
+   "footer": true
+  }
+ },
+ "home/property-sell-step-edit": {
+  "pageTitle": "Slider Update",
+  "h1": "Edit Property Sell Steps",
+  "tips": "<div class=\"row g-3\">\n<div class=\"col-12\">\n<h6 class=\"alert-heading mb-2\">\n[[fa:lightbulb]] Tips for Creating Steps\n                    </h6>\n</div>\n<div class=\"col-md-6\">\n<ul class=\"list-unstyled\">\n<li class=\"mb-2\"><strong>Title &amp; Subtitle:</strong> Keep it short and catchy</li>\n</ul>\n</div>\n<div class=\"col-md-6\">\n<ul class=\"list-unstyled\">\n<li class=\"mb-2\"><strong>Image Size:</strong> Use 300x150px for best results</li>\n</ul>\n</div>\n</div>",
+  "tipsCls": "alert alert-info alert-dismissible fade show mb-4",
+  "formAttrs": {
+   "autocomplete": "off"
+  },
+  "layout": [
+   {
+    "t": "field",
+    "name": "title",
+    "label": "Title",
+    "req": true,
+    "type": "text",
+    "cls": "form-control",
+    "ph": "Enter about title",
+    "ac": "off",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "field",
+    "name": "subtitle",
+    "label": "Subtitle",
+    "req": true,
+    "type": "text",
+    "cls": "form-control",
+    "ph": "Enter about subtitle",
+    "ac": "off",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "hr",
+    "cls": "my-4"
+   },
+   {
+    "t": "field",
+    "name": "first_image",
+    "label": "First Image",
+    "req": false,
+    "type": "image",
+    "accept": "image/*",
+    "variant": "edit",
+    "current": true,
+    "dropText": "Drag and drop your image here or click to browse",
+    "id": "imageInput1",
+    "ac": "off",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "row",
+    "cls": "row",
+    "cols": [
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "first_image_button_text",
+        "label": "First Image Button Text",
+        "req": false,
+        "type": "text",
+        "cls": "form-control",
+        "ph": "e.g. Shop Now",
+        "ac": "off",
+        "wrap": "mb-3"
+       }
+      ]
+     },
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "first_image_button_link",
+        "label": "First Image Button Link",
+        "req": false,
+        "type": "url",
+        "cls": "form-control",
+        "ph": "https://example.com",
+        "ac": "off",
+        "wrap": "mb-3"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "hr",
+    "cls": "my-4"
+   },
+   {
+    "t": "field",
+    "name": "second_image",
+    "label": "Second Image",
+    "req": false,
+    "type": "image",
+    "accept": "image/*",
+    "variant": "edit",
+    "current": true,
+    "dropText": "Drag and drop your image here or click to browse",
+    "id": "imageInput2",
+    "ac": "off",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "row",
+    "cls": "row",
+    "cols": [
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "second_image_button_text",
+        "label": "Second Image Button Text",
+        "req": false,
+        "type": "text",
+        "cls": "form-control",
+        "ph": "e.g. Shop Now",
+        "ac": "off",
+        "wrap": "mb-3"
+       }
+      ]
+     },
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "second_image_button_link",
+        "label": "Second Image Button Link",
+        "req": false,
+        "type": "url",
+        "cls": "form-control",
+        "ph": "https://example.com",
+        "ac": "off",
+        "wrap": "mb-3"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "hr",
+    "cls": "my-4"
+   },
+   {
+    "t": "field",
+    "name": "third_image",
+    "label": "Third Image",
+    "req": false,
+    "type": "image",
+    "accept": "image/*",
+    "variant": "edit",
+    "current": true,
+    "dropText": "Drag and drop your image here or click to browse",
+    "id": "imageInput3",
+    "ac": "off",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "row",
+    "cls": "row",
+    "cols": [
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "third_image_button_text",
+        "label": "Third Image Button Text",
+        "req": false,
+        "type": "text",
+        "cls": "form-control",
+        "ph": "e.g. Shop Now",
+        "ac": "off",
+        "wrap": "mb-3"
+       }
+      ]
+     },
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "third_image_button_link",
+        "label": "Third Image Button Link",
+        "req": false,
+        "type": "url",
+        "cls": "form-control",
+        "ph": "https://example.com",
+        "ac": "off",
+        "wrap": "mb-3"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "hr",
+    "cls": "my-4"
+   },
+   {
+    "t": "buttons",
+    "cls": "d-flex gap-2 flex-wrap",
+    "submit": "Save Changes",
+    "cancel": null,
+    "submitStyle": null
+   }
+  ]
+ },
+ "auction-time/create": {
+  "pageTitle": "Create Auction Time",
+  "h1": "Add Auction Time",
+  "head": {
+   "cls": "d-flex justify-content-between align-items-center mb-4",
+   "h1cls": "fs-3 fw-bold text-dark m-0",
+   "back": "Back"
+  },
+  "formAttrs": {},
+  "layout": [
+   {
+    "t": "field",
+    "name": "property_id",
+    "label": "Property",
+    "req": true,
+    "type": "select",
+    "placeholderOption": "-- Select Property --",
+    "cls": "form-control form-select",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "field",
+    "name": "auction_at",
+    "label": "Auction Date & Time",
+    "req": true,
+    "type": "datetime-local",
+    "cls": "form-control",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "field",
+    "name": "venue",
+    "label": "Venue",
+    "req": true,
+    "type": "text",
+    "cls": "form-control",
+    "ph": "Enter auction venue",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "field",
+    "name": "is_active",
+    "type": "switch",
+    "switchLabel": "Active",
+    "defaultOn": true,
+    "bare": true,
+    "wrap": "mb-3 form-check form-switch"
+   },
+   {
+    "t": "buttons",
+    "cls": "d-flex gap-2",
+    "submit": "Save",
+    "cancel": "Cancel",
+    "submitStyle": null
+   }
+  ]
+ },
+ "auction-time/edit": {
+  "pageTitle": "Edit Auction Time",
+  "h1": "Edit Auction Time",
+  "head": {
+   "cls": "d-flex justify-content-between align-items-center mb-4",
+   "h1cls": "fs-3 fw-bold text-dark m-0",
+   "back": "Back"
+  },
+  "formAttrs": {},
+  "layout": [
+   {
+    "t": "field",
+    "name": "property_id",
+    "label": "Property",
+    "req": true,
+    "type": "select",
+    "placeholderOption": "-- Select Property --",
+    "cls": "form-control form-select",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "field",
+    "name": "auction_at",
+    "label": "Auction Date & Time",
+    "req": true,
+    "type": "datetime-local",
+    "cls": "form-control",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "field",
+    "name": "venue",
+    "label": "Venue",
+    "req": true,
+    "type": "text",
+    "cls": "form-control",
+    "ph": "Enter auction venue",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "field",
+    "name": "is_active",
+    "type": "switch",
+    "switchLabel": "Active",
+    "defaultOn": false,
+    "bare": true,
+    "wrap": "mb-3 form-check form-switch"
+   },
+   {
+    "t": "buttons",
+    "cls": "d-flex gap-2",
+    "submit": "Update",
+    "cancel": "Cancel",
+    "submitStyle": null
+   }
+  ]
+ },
+ "auction-time/index": {
+  "pageTitle": "Auction Times",
+  "h1": "Auction Times",
+  "head": {
+   "cls": "d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-4 gap-3",
+   "h1cls": "fs-3 fw-bold text-dark m-0",
+   "back": null
+  },
+  "formAttrs": {},
+  "layout": [
+   {
+    "t": "buttons",
+    "cls": null,
+    "submit": "",
+    "cancel": null,
+    "submitStyle": null
+   }
+  ],
+  "list": {
+   "cardTitle": "All Auction Times",
+   "addText": "Add Auction Time",
+   "ths": [
+    {
+     "html": "SL",
+     "cls": "",
+     "style": "width: 60px;"
+    },
+    {
+     "html": "Property",
+     "cls": "",
+     "style": null
+    },
+    {
+     "html": "Auction Date &amp; Time",
+     "cls": "",
+     "style": "width: 220px;"
+    },
+    {
+     "html": "Venue",
+     "cls": "",
+     "style": null
+    },
+    {
+     "html": "Address",
+     "cls": "",
+     "style": null
+    },
+    {
+     "html": "Property Type",
+     "cls": "",
+     "style": "width: 150px;"
+    },
+    {
+     "html": "Agent",
+     "cls": "",
+     "style": "width: 150px;"
+    },
+    {
+     "html": "Status",
+     "cls": "",
+     "style": "width: 100px;"
+    },
+    {
+     "html": "Actions",
+     "cls": "",
+     "style": "width: 100px;"
+    }
+   ],
+   "tableCls": "table table-bordered mb-0",
+   "theadCls": "table-light",
+   "emptyAttrs": "colspan=\"9\" class=\"text-center text-muted py-4\"",
+   "empty": "No auction times found.",
+   "footer": true
+  }
+ },
+ "appraisal-request/banner-edit": {
+  "pageTitle": "CTA Update",
+  "h1": "Edit Banner",
+  "head": {
+   "cls": "d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-4 gap-3",
+   "h1cls": "fs-3 fw-bold text-dark mb-4",
+   "back": null
+  },
+  "tips": "<div class=\"row g-3\">\n<div class=\"col-12\">\n<h6 class=\"alert-heading mb-2\">\n[[fa:lightbulb]] Tips for Creating Banner\n                    </h6>\n</div>\n<div class=\"col-md-6\">\n<ul class=\"list-unstyled\">\n<li class=\"mb-2\"><strong>Title:</strong> Keep it short and catchy</li>\n</ul>\n</div>\n<div class=\"col-md-6\">\n<ul class=\"list-unstyled\">\n<li class=\"mb-2\"><strong>Banner Image Size:</strong> Use 1450x600px for best results</li>\n</ul>\n</div>\n</div>",
+  "tipsCls": "alert alert-info alert-dismissible fade show mb-4",
+  "formAttrs": {
+   "autocomplete": "off"
+  },
+  "layout": [
+   {
+    "t": "field",
+    "name": "title",
+    "label": "Title",
+    "req": false,
+    "type": "text",
+    "cls": "form-control",
+    "ph": "Enter banner title",
+    "ac": "off",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "field",
+    "name": "image",
+    "label": "Banner Image",
+    "req": false,
+    "type": "image",
+    "accept": "image/*",
+    "variant": "edit",
+    "current": true,
+    "dropText": "Drag and drop your image here or click to browse",
+    "id": "imageInput1",
+    "ac": "off",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "hr",
+    "cls": "my-4"
+   },
+   {
+    "t": "buttons",
+    "cls": "d-flex gap-2 flex-wrap",
+    "submit": "Save Changes",
+    "cancel": null,
+    "submitStyle": null
+   }
+  ]
+ },
+ "appraisal-request/index": {
+  "pageTitle": "Appraisal Requests",
+  "h1": "Appraisal Requests",
+  "head": {
+   "cls": "d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-4 gap-3",
+   "h1cls": "fs-3 fw-bold text-dark m-0",
+   "back": null
+  },
+  "formAttrs": {},
+  "layout": [
+   {
+    "t": "buttons",
+    "cls": null,
+    "submit": "",
+    "cancel": null,
+    "submitStyle": null
+   }
+  ],
+  "list": {
+   "cardTitle": "All Requests",
+   "addText": "Banner Update",
+   "ths": [
+    {
+     "html": "SL",
+     "cls": "",
+     "style": "width: 60px;"
+    },
+    {
+     "html": "Client",
+     "cls": "",
+     "style": null
+    },
+    {
+     "html": "Address",
+     "cls": "",
+     "style": null
+    },
+    {
+     "html": "Appraisal Type",
+     "cls": "",
+     "style": null
+    },
+    {
+     "html": "Property Type",
+     "cls": "",
+     "style": null
+    },
+    {
+     "html": "Contact",
+     "cls": "",
+     "style": null
+    },
+    {
+     "html": "Status",
+     "cls": "",
+     "style": null
+    },
+    {
+     "html": "Read",
+     "cls": "",
+     "style": null
+    },
+    {
+     "html": "Submitted",
+     "cls": "",
+     "style": null
+    },
+    {
+     "html": "Actions",
+     "cls": "",
+     "style": "width: 150px;"
+    }
+   ],
+   "tableCls": "table table-bordered mb-0",
+   "theadCls": "table-light",
+   "emptyAttrs": "colspan=\"9\" class=\"text-center text-muted py-4\"",
+   "empty": "No appraisal requests found",
+   "footer": true
+  }
+ },
+ "appraisal-request/show": {
+  "pageTitle": "Appraisal Request Details",
+  "h1": "Appraisal Request Details",
+  "head": {
+   "cls": "d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-4 gap-3",
+   "h1cls": "fs-3 fw-bold text-dark m-0",
+   "back": null
+  },
+  "formAttrs": {},
+  "layout": [
+   {
+    "t": "field",
+    "name": "status",
+    "label": "Status",
+    "req": false,
+    "type": "select",
+    "placeholderOption": null,
+    "cls": "form-select",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "field",
+    "name": "notes",
+    "label": "Notes",
+    "req": false,
+    "type": "textarea",
+    "rows": 4,
+    "cls": "form-control",
+    "ph": "Add notes for your team...",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "buttons",
+    "cls": null,
+    "submit": "Save Changes",
+    "cancel": null,
+    "submitStyle": null
+   }
+  ]
+ },
+ "type/create": {
+  "pageTitle": "Property Type Create",
+  "h1": "Add New Property Type",
+  "formAttrs": {},
+  "layout": [
+   {
+    "t": "field",
+    "name": "name",
+    "label": "Name",
+    "req": true,
+    "type": "text",
+    "cls": "form-control",
+    "ph": "Enter property type name",
+    "ac": "off",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "field",
+    "name": "category_id",
+    "label": "Category",
+    "req": true,
+    "type": "select",
+    "placeholderOption": "-- Select Category --",
+    "cls": "form-control form-select",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "row",
+    "cls": "row",
+    "cols": [
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "sort_order",
+        "label": "Display Order",
+        "req": false,
+        "type": "number",
+        "min": "0",
+        "cls": "form-control",
+        "help": "Lower number appears first",
+        "wrap": "mb-3"
+       }
+      ]
+     },
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "is_active",
+        "label": "Status",
+        "req": false,
+        "type": "switch",
+        "switchLabel": "Active",
+        "defaultOn": true,
+        "id": "isActive",
+        "wrap": "mb-3"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "hr",
+    "cls": "my-4"
+   },
+   {
+    "t": "buttons",
+    "cls": "d-flex gap-2",
+    "submit": "Save Property Type",
+    "cancel": "Cancel",
+    "submitStyle": null
+   }
+  ]
+ },
+ "type/edit": {
+  "pageTitle": "Property Type Edit",
+  "h1": "Edit Property Type",
+  "formAttrs": {},
+  "layout": [
+   {
+    "t": "field",
+    "name": "name",
+    "label": "Name",
+    "req": true,
+    "type": "text",
+    "cls": "form-control",
+    "ph": "Enter property type name",
+    "ac": "off",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "field",
+    "name": "category_id",
+    "label": "Category",
+    "req": true,
+    "type": "select",
+    "placeholderOption": "-- Select Category --",
+    "cls": "form-control form-select",
+    "wrap": "mb-3"
+   },
+   {
+    "t": "row",
+    "cls": "row",
+    "cols": [
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "sort_order",
+        "label": "Display Order",
+        "req": false,
+        "type": "number",
+        "min": "0",
+        "cls": "form-control",
+        "help": "Lower number appears first",
+        "wrap": "mb-3"
+       }
+      ]
+     },
+     {
+      "cls": "col-md-6",
+      "items": [
+       {
+        "t": "field",
+        "name": "is_active",
+        "label": "Status",
+        "req": false,
+        "type": "switch",
+        "switchLabel": "Active",
+        "defaultOn": false,
+        "id": "isActive",
+        "wrap": "mb-3"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "hr",
+    "cls": "my-4"
+   },
+   {
+    "t": "buttons",
+    "cls": "d-flex gap-2",
+    "submit": "Save Changes",
+    "cancel": null,
+    "submitStyle": null
+   }
+  ]
+ },
+ "type/index": {
+  "pageTitle": "Property Type List",
+  "h1": "Property Types",
+  "head": {
+   "cls": "d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-4 gap-3",
+   "h1cls": "fs-3 fw-bold text-dark m-0",
+   "back": null
+  },
+  "formAttrs": {},
+  "layout": [
+   {
+    "t": "buttons",
+    "cls": null,
+    "submit": "",
+    "cancel": null,
+    "submitStyle": null
+   }
+  ],
+  "list": {
+   "cardTitle": "All Property Types",
+   "addText": "Add Property Type",
+   "ths": [
+    {
+     "html": "SL No.",
+     "cls": "fw-bold text-dark",
+     "style": "width: 60px;"
+    },
+    {
+     "html": "Name",
+     "cls": "fw-bold text-dark",
+     "style": null
+    },
+    {
+     "html": "Category",
+     "cls": "fw-bold text-dark",
+     "style": null
+    },
+    {
+     "html": "Order",
+     "cls": "fw-bold text-dark",
+     "style": "width: 70px;"
+    },
+    {
+     "html": "Status",
+     "cls": "fw-bold text-dark",
+     "style": "width: 90px;"
+    },
+    {
+     "html": "Actions",
+     "cls": "fw-bold text-dark",
+     "style": "width: 100px;"
+    }
+   ],
+   "tableCls": "table table-bordered mb-0",
+   "theadCls": "table-light",
+   "emptyAttrs": "colspan=\"6\" class=\"text-center text-muted py-4\"",
+   "empty": "No property types found",
+   "footer": true
+  }
+ }
+}

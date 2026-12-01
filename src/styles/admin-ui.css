@@ -1,0 +1,260 @@
+/* src/styles/admin-ui.css
+   Only what the old admin had inline or in its markup, so the admin looks exactly like the PHP version:
+   • the login page styles (were inside auth/login.blade.php)
+   • Font Awesome icons are inline SVG now, sized like the old <i> icon font
+   • menu toggles are <button>s (keyboard) but look exactly like the old <a> links
+   Colours, fonts and sizes come from the old public/admin/css/style.css (theme/admin/style.css) unchanged. */
+
+/* ---------- icons: same box as the old <i class="fas …"> ---------- */
+.svg-inline--fa {
+  display: inline-block;
+  height: 1em;
+  overflow: visible;
+  vertical-align: -0.125em;
+}
+.menu-item .svg-inline--fa {
+  /* old: .menu-item i { margin-right: 12px; width: 20px } — applies to the chevron too */
+  margin-right: 12px;
+  width: 20px;
+  vertical-align: -0.2em;
+}
+.profile-menu .svg-inline--fa {
+  margin-right: 10px;
+  width: 16px;
+}
+
+/* ---------- old <a href="#" data-toggle> group links are <button>s now, same look ---------- */
+button.menu-item {
+  width: 100%;
+  text-align: left;
+  background: none;
+  border-top: 0;
+  border-right: 0;
+  border-bottom: 0;
+  font: inherit;
+  font-size: 14px;
+  line-height: inherit;
+  cursor: pointer;
+}
+button.menu-item.active {
+  background-color: var(--blue);
+}
+.menu-item .chevron {
+  float: right;
+  font-size: 12px;
+}
+button.user-pic {
+  padding: 0;
+  background: #e9ecef;
+  color: #333;
+  font-weight: bold;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.profile-avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 2px solid white;
+  margin: 0 auto 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e9ecef;
+  color: #333;
+  font-weight: bold;
+}
+.profile-menu form {
+  margin: 0;
+}
+
+/* skip link: invisible until Tab is pressed */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+}
+.skip-link:focus {
+  left: 8px;
+  top: 8px;
+  z-index: 3000;
+  background: #fff;
+  padding: 8px 14px;
+}
+.content:focus {
+  outline: none;
+}
+
+/* ---------- login page (copied from auth/login.blade.php) ---------- */
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: #fff;
+}
+.login-container {
+  width: 100%;
+  max-width: 400px;
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  padding: 40px;
+  margin: 20px;
+}
+.login-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+.login-header .logo {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto 15px;
+  font-size: 30px;
+  color: white;
+}
+.login-title {
+  font-size: 24px;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 5px;
+}
+.login-page .form-group {
+  margin-bottom: 20px;
+}
+.login-page .form-group label {
+  display: block;
+  margin-bottom: 8px;
+  color: #333;
+  font-weight: 500;
+  font-size: 13px;
+}
+.login-page .form-group input {
+  width: 100%;
+  padding: 11px 13px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 13px;
+  transition: all 0.3s ease;
+  outline: none;
+}
+.login-page .form-group input:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(26, 71, 251, 0.1);
+}
+.login-page .form-group input::placeholder {
+  color: #bbb;
+}
+.password-container {
+  position: relative;
+}
+.toggle-password {
+  position: absolute;
+  right: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: #999;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  margin-top: 2px;
+  background: none;
+  border: 0;
+  padding: 0;
+  line-height: 1;
+}
+.toggle-password:hover {
+  color: var(--blue);
+}
+.login-btn {
+  width: 100%;
+  padding: 11px;
+  background: linear-gradient(135deg, var(--blue), var(--orange));
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-bottom: 15px;
+}
+.login-btn:hover {
+  box-shadow: 0 8px 20px rgba(26, 71, 251, 0.3);
+  transform: translateY(-2px);
+}
+.login-btn:active {
+  transform: translateY(0);
+}
+.btn-loading {
+  position: relative;
+  color: transparent;
+}
+.btn-loading::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  top: 50%;
+  left: 50%;
+  margin-left: -7px;
+  margin-top: -7px;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  border-top-color: transparent;
+  animation: spinner 0.6s linear infinite;
+}
+@keyframes spinner {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (max-width: 480px) {
+  .login-container {
+    padding: 25px;
+    border-radius: 10px;
+  }
+  .login-title {
+    font-size: 20px;
+  }
+  .login-header .logo {
+    width: 50px;
+    height: 50px;
+    font-size: 24px;
+  }
+  .login-page .form-group input {
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+  .login-btn {
+    padding: 10px;
+    font-size: 13px;
+  }
+}
+
+/* ---------- pieces used by admin pages (old Blade components) ---------- */
+a.btn-add {
+  display: inline-block;
+  text-decoration: none;
+}
+a.btn-add:hover {
+  color: white;
+}
+.coming-soon {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+/* old icon-font <i> boxes are exactly 1em tall (Font Awesome sets line-height: 1) */
+.image-drop-zone i {
+  line-height: 1;
+}
+.image-drop-zone i .svg-inline--fa {
+  vertical-align: top;
+}

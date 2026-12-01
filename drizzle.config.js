@@ -1,0 +1,16 @@
+// drizzle.config.js
+import { config } from "dotenv";
+import { defineConfig } from "drizzle-kit";
+
+config({ path: ".env.local" });
+
+export default defineConfig({
+  schema: "./src/db/schema.js",
+  out: "./drizzle",
+  dialect: "postgresql",
+  casing: "snake_case",
+  dbCredentials: {
+    // Use the DIRECT (non-pooled) Neon URL for schema changes if you have it; the pooled one works too.
+    url: process.env.DATABASE_URL_UNPOOLED || process.env.DATABASE_URL,
+  },
+});
