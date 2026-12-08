@@ -493,6 +493,32 @@ export const propertyImages = pgTable(
   (t) => [index().on(t.propertyId, t.type, t.sortOrder)],
 );
 
+// ---------- 3D tours (new — no table on the old site) ----------
+// One row = one tab of a property's 3D tour ("Whole house", "Ground floor", "First floor"…). The .glb file is in
+// Supabase Storage (src/lib/model-storage.js): modelPath = its key in the bucket, modelCdn = its public address.
+// cameraOrbit / cameraTarget: optional starting view in <model-viewer> syntax ("-20deg 75deg 34m", "5m 3m -6m");
+// empty = the viewer frames the whole model itself. credit = licence line some models need (e.g. CC BY furniture).
+export const propertyModels = pgTable(
+  "property_models",
+  {
+    id: serial().primaryKey(),
+    propertyId: integer()
+      .notNull()
+      .references(() => properties.id, { onDelete: "cascade" }),
+    title: varchar({ length: 60 }).notNull(),
+    modelPath: varchar({ length: 255 }).notNull(),
+    modelCdn: varchar({ length: 500 }).notNull(),
+    fileSize: integer().notNull().default(0),
+    cameraOrbit: varchar({ length: 60 }),
+    cameraTarget: varchar({ length: 60 }),
+    credit: text(),
+    sortOrder: integer().notNull().default(0),
+    isActive: boolean().notNull().default(true),
+    ...timestamps,
+  },
+  (t) => [index().on(t.propertyId, t.sortOrder)],
+);
+
 export const employeeProperty = pgTable(
   "employee_property",
   {

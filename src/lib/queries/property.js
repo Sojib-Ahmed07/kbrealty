@@ -6,7 +6,7 @@ import { and, asc, eq, gte } from "drizzle-orm";
 import { db, schema } from "@/db";
 import { melbourneToday } from "@/lib/dates";
 
-const { properties, types, suburbs, propertyImages, amenities, amenityProperty, employees, employeeProperty, inspectionTimes, auctionTimes } =
+const { properties, types, suburbs, propertyImages, propertyModels, amenities, amenityProperty, employees, employeeProperty, inspectionTimes, auctionTimes } =
   schema;
 
 export const getPropertyBySlug = cache(async (slug) => {
@@ -25,7 +25,7 @@ export const getPropertyBySlug = cache(async (slug) => {
   const id = row.p.id;
   const today = melbourneToday() + " 00:00:00";
 
-  const [images, amenityRows, agents, inspections, auctions] = await Promise.all([
+  const [images, amenityRows, agents, inspections, auctions, models] = await Promise.all([
     db
       .select()
       .from(propertyImages)
@@ -61,6 +61,19 @@ export const getPropertyBySlug = cache(async (slug) => {
       .from(auctionTimes)
       .where(and(eq(auctionTimes.propertyId, id), gte(auctionTimes.auctionAt, today)))
       .orderBy(asc(auctionTimes.auctionAt)),
+    // 3D tour tabs shown on the website (Admin → property → 3D Tour)
+    db
+      .select({
+        id: propertyModels.id,
+        title: propertyModels.title,
+        src: propertyModels.modelCdn,
+        orbit: propertyModels.cameraOrbit,
+        target: propertyModels.cameraTarget,
+        credit: propertyModels.credit,
+      })
+      .from(propertyModels)
+      .where(and(eq(propertyModels.propertyId, id), eq(propertyModels.isActive, true)))
+      .orderBy(asc(propertyModels.sortOrder), asc(propertyModels.id)),
   ]);
 
   const byType = (t) => images.filter((i) => i.type === t);
@@ -75,6 +88,7 @@ export const getPropertyBySlug = cache(async (slug) => {
     floorPlans: byType("floor_plan"),
     amenities: amenityRows,
     agents,
+    models3d: models,
     // the old page only listed active and inactive times alike; keep that
     inspections,
     auctions,

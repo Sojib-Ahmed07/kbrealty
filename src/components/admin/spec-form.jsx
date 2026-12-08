@@ -330,7 +330,6 @@ export default function SpecForm({ layout, values, current, options, action, can
   const form = (
     <form
       action={formAction}
-      encType="multipart/form-data"
       autoComplete={autoComplete}
       key={version}
       onSubmit={async (e) => {

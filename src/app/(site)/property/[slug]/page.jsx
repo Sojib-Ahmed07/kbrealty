@@ -8,6 +8,7 @@ import Icon from "@/components/ui/icon";
 import OwlCarousel from "@/components/ui/owl-carousel";
 import { Svg } from "@/components/ui/svg";
 import VideoBlock from "@/components/property/video-block";
+import Tour3D from "@/components/property/tour-3d";
 import InquiryForm from "@/components/property/inquiry-form";
 import { AgentSlider, FloorPlans, Rotate360 } from "@/components/property/interactive";
 import { getPropertyBySlug } from "@/lib/queries/property";
@@ -254,6 +255,25 @@ export default async function PropertyPage({ params }) {
                         <h3>Play Video</h3>
                         <div className="space32" />
                         <VideoBlock {...video} poster="/website/assets/img/all-images/properties/property-img33.png" />
+                      </div>
+                    </>
+                  ) : null}
+
+                  {p.models3d.length ? (
+                    <>
+                      <div className="space32" />
+                      <div className="bg1">
+                        <h3>Explore in 3D</h3>
+                        <div className="space32" />
+                        <Tour3D
+                          title={p.title}
+                          models={p.models3d}
+                          cover={
+                            banners[0] ? (
+                              <Image src={banners[0].src} width={banners[0].width} height={banners[0].height} alt="" sizes="(max-width: 991px) 100vw, 800px" />
+                            ) : null
+                          }
+                        />
                       </div>
                     </>
                   ) : null}

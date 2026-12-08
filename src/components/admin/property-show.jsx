@@ -1,6 +1,6 @@
 // src/components/admin/property-show.jsx
 // The old property page (admin/property/show.blade.php): title + Back, messages, tabs Details / Employees / Amenities /
-// Images / Video / Delete.
+// Images / Video / Delete, plus the new 3D Tour tab (components/admin/model-forms.jsx).
 import Link from "next/link";
 import { asc, eq } from "drizzle-orm";
 import { faArrowLeft } from "fa6-solid";
@@ -18,6 +18,8 @@ import { CheckList, DeletePane, ImagesForm, VideoForm } from "@/components/admin
 import { DismissibleAlert } from "@/components/admin/alerts";
 import { saveResource } from "@/lib/actions/admin/resource";
 import { saveAmenities, saveEmployees, saveImages, saveVideoAction } from "@/lib/actions/admin/property";
+import { ModelsPane } from "@/components/admin/model-forms";
+import { modelsConfigured } from "@/lib/model-storage";
 
 const camel = (s) => s.replace(/_(\w)/g, (_, c) => c.toUpperCase());
 const OK = {
@@ -31,13 +33,16 @@ const OK = {
   video: ["success", "Video uploaded successfully!", "video"],
   "video-deleted": ["success", "Video deleted successfully!", "video"],
   "no-video": ["danger", "No video file uploaded", "video"],
+  "model-added": ["success", "3D model uploaded successfully!", "models"],
+  "model-saved": ["success", "3D tab updated successfully!", "models"],
+  "model-deleted": ["success", "3D model deleted successfully!", "models"],
 };
 
 export default async function PropertyShow({ id, user, search }) {
   const res = byKey("property");
   const [row] = await db.select().from(t.properties).where(eq(t.properties.id, id)).limit(1);
   if (!row) return null;
-  const [employees, amenities, links, alinks, images, featured, options] = await Promise.all([
+  const [employees, amenities, links, alinks, images, featured, options, models] = await Promise.all([
     db.select({ id: t.employees.id, f: t.employees.firstName, l: t.employees.lastName }).from(t.employees).where(eq(t.employees.isActive, true)).orderBy(asc(t.employees.firstName)),
     db.select({ id: t.amenities.id, label: t.amenities.name }).from(t.amenities).where(eq(t.amenities.isActive, true)).orderBy(asc(t.amenities.sortOrder)),
     db.select({ id: t.employeeProperty.employeeId }).from(t.employeeProperty).where(eq(t.employeeProperty.propertyId, id)),
@@ -45,6 +50,7 @@ export default async function PropertyShow({ id, user, search }) {
     db.select().from(t.propertyImages).where(eq(t.propertyImages.propertyId, id)).orderBy(asc(t.propertyImages.sortOrder), asc(t.propertyImages.id)),
     db.select({ id: t.featuredProperties.id }).from(t.featuredProperties).where(eq(t.featuredProperties.propertyId, id)).limit(1),
     optionLists(res),
+    db.select().from(t.propertyModels).where(eq(t.propertyModels.propertyId, id)).orderBy(asc(t.propertyModels.sortOrder), asc(t.propertyModels.id)),
   ]);
 
   // Details form = the first form of the old page
@@ -145,6 +151,23 @@ export default async function PropertyShow({ id, user, search }) {
                 <p className="text-muted small">Upload a video for this property</p>
                 <VideoForm action={saveVideoAction.bind(null, id)} propertyId={id} video={video} readOnly={!editable} />
               </>
+            ),
+            models: (
+              <ModelsPane
+                propertyId={id}
+                readOnly={!editable}
+                configured={modelsConfigured()}
+                models={models.map((m) => ({
+                  id: m.id,
+                  title: m.title,
+                  credit: m.credit ?? "",
+                  cameraOrbit: m.cameraOrbit ?? "",
+                  cameraTarget: m.cameraTarget ?? "",
+                  isActive: m.isActive,
+                  fileSize: m.fileSize,
+                  url: m.modelCdn,
+                }))}
+              />
             ),
             delete: <DeletePane propertyId={id} readOnly={!editable} />,
           }}

@@ -1,13 +1,14 @@
 // src/lib/actions/admin/property.js
 "use server";
 // The tabs of the property page (old PropertyController: storeEmployees, storeAmenities, storeImages, storeVideo,
-// deleteImage, deleteVideo, destroy). The Details tab saves through the shared saveResource action.
+// deleteImage, deleteVideo, destroy). Deleting a property also removes its 3D model files (Supabase). The Details tab saves through the shared saveResource action.
 import { and, eq, sql } from "drizzle-orm";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { db } from "@/db";
 import * as t from "@/db/schema";
 import { authorize } from "@/lib/auth/session";
+import { deleteModel } from "@/lib/model-storage";
 import { checkImage, checkVideo, deleteUpload, deleteVideo, directUpload, hasFile, newVideoName, presignVideo, saveUpload, saveVideo } from "@/lib/storage";
 
 const back = (id, ok, extra = "") => redirect(`/admin/property/${id}?ok=${ok}${extra}`);
@@ -144,12 +145,14 @@ export async function deleteProperty(propertyId) {
   if (g.error) return { ok: false, message: g.error };
   const imgs = await db.select().from(t.propertyImages).where(eq(t.propertyImages.propertyId, g.id));
   const [p] = await db.select({ f: t.properties.featuredImagePath }).from(t.properties).where(eq(t.properties.id, g.id));
-  await db.delete(t.properties).where(eq(t.properties.id, g.id)); // images, links, times, featured rows: foreign keys cascade
+  const models = await db.select({ key: t.propertyModels.modelPath }).from(t.propertyModels).where(eq(t.propertyModels.propertyId, g.id));
+  await db.delete(t.properties).where(eq(t.properties.id, g.id)); // images, 3D tabs, links, times, featured rows: foreign keys cascade
   for (const i of imgs) {
     await deleteUpload(i.imagePath);
     await deleteVideo(i.videoPath);
   }
   await deleteUpload(p?.f);
+  for (const m of models) await deleteModel(m.key); // 3D files in Supabase Storage
   done();
   redirect("/admin/property?ok=deleted&r=property");
 }

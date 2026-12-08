@@ -1,9 +1,9 @@
 // src/components/admin/property-tabs.jsx
 "use client";
 // The tab bar of the old property page (nav nav-tabs nav-fill, Bootstrap tab panes). Opens the tab the last save
-// came from, like the old session('active_tab').
+// came from, like the old session('active_tab'). "3D Tour" is new (no old version).
 import { useState } from "react";
-import { faImages, faInfoCircle, faStar, faTrash, faUsers, faVideo } from "fa6-solid";
+import { faCube, faImages, faInfoCircle, faStar, faTrash, faUsers, faVideo } from "fa6-solid";
 import Icon from "@/components/ui/icon";
 
 const TABS = [
@@ -12,6 +12,7 @@ const TABS = [
   ["amenities", "Amenities", faStar],
   ["images", "Images", faImages],
   ["video", "Video", faVideo],
+  ["models", "3D Tour", faCube], // new: 3D models (Supabase Storage)
   ["delete", "Delete", faTrash],
 ];
 

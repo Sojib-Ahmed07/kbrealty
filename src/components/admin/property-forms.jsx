@@ -224,7 +224,7 @@ export function VideoForm({ action, propertyId, video, readOnly }) {
   return (
     <>
       {readOnly ? null : (
-        <form onSubmit={submit} action={formAction} encType="multipart/form-data">
+        <form onSubmit={submit} action={formAction}>
           <div className="mb-3">
             <label htmlFor="video" className="form-label">
               Upload Video File
