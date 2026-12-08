@@ -4,7 +4,7 @@
 > The owner attaches it (with `START-HERE.md` and a zip of the project) at the start of every new chat.
 > **Never guess what an existing file contains** — ask for it.
 
-Last updated: **1 Dec 2026** — Batch 10 (VaultRE sync + API log). Before: Batch 9 (requests inbox), Batch 8 (admin properties), Batch 7 (admin content pages), Batch 6 (admin login, roles, admin frame, dashboard, users). Before: Batch 5 (other public pages + forms), Batch 4 (property details), Batch 3 (listings + search), Batch 2 (layout + home page), Batch 1 (foundation: schema, Neon, MySQL import).
+Last updated: **8 Dec 2026** — Batch 12c (3D tours: website). Before: Batch 12b (admin tab), Batch 12a (3D tours: storage foundation). Before: Batch 11 (uploads on Vercel, performance), Batch 10 (VaultRE sync + API log). Before: Batch 9 (requests inbox), Batch 8 (admin properties), Batch 7 (admin content pages), Batch 6 (admin login, roles, admin frame, dashboard, users). Before: Batch 5 (other public pages + forms), Batch 4 (property details), Batch 3 (listings + search), Batch 2 (layout + home page), Batch 1 (foundation: schema, Neon, MySQL import).
 
 ---
 
@@ -216,6 +216,52 @@ npm run build
 - **Uploads (ready for Batches 7–8):** `lib/storage.js` `checkImage(file)`, `saveUpload(file, folder)` →
   `{path, cdn, width, height}`, `deleteUpload(path)` (only files it created). `STORAGE_DRIVER=local` (public/uploads, dev
   only) or `s3` (Cloudflare R2 / any S3; env S3_*). File names `<uuid>_<w>x<h>.<ext>`; `media()` reads the size from the name.
+- **3D tours (Batch 12, new feature — no old version):** each property can have several 3D tabs ("Whole house",
+  "Ground floor", "First floor"…). Table `property_models` (title, model_path = key in the bucket
+  `property/<id>/<uuid>.glb`, model_cdn = public URL, file_size, camera_orbit / camera_target (optional
+  model-viewer start view), credit (licence line, e.g. CC BY furniture), sort_order, is_active). Files live in
+  **Supabase Storage** (free: 1 GB, 5 GB + 5 GB cached egress/month, 50 MB per file) — photos/videos stay on Vercel Blob.
+  `src/lib/model-storage.js` (server only, plain fetch to the Storage REST API, no package): `createModelUpload(key)`
+  → one-time signed upload URL (browser PUTs straight to Supabase, so Vercel's 4.5 MB limit doesn't apply),
+  `checkUploadedModel(key)` (Range GET of the public URL, checks "glTF" magic, size from the GLB header; deletes
+  non-models), `deleteModel(key)`, `modelPublicUrl`, `newModelKey`, `isModelKey`, `keepAlive()` (the VaultRE cron
+  pings the bucket so the free project isn't paused after 7 idle days). Env `SUPABASE_URL`, `SUPABASE_SECRET_KEY`
+  (secret / service_role — server only), `SUPABASE_MODELS_BUCKET` (default kb-models). `npm run model:setup` creates
+  the public bucket (50 MB, MIME model/gltf-binary + application/octet-stream) and tests sign → PUT → public read →
+  delete. `npm run model:optimize -- file.glb` (devDependency @gltf-transform/cli 4.5.1): meshopt + WebP textures
+  ≤ 2048 px, **`--palette false`** (palette merge recoloured the garage door in testing) → `<name>.web.glb`, ~3.5×
+  smaller (16 Featherbrook: 11.5 → 3.3 MB, renders identical). Viewer (Batch 12c): Google `<model-viewer>` from npm,
+  imported only after the visitor clicks, so Lighthouse is unchanged; meshopt needs
+  `meshoptDecoderLocation` set (model-viewer uses its bundled decoder once that script URL loads).
+  **Supabase keys:** new `sb_secret_…` keys go in the `apikey` header ONLY (as Bearer they fail with "Invalid Compact
+  JWS"); legacy service_role JWTs get apikey + Bearer — `auth()` in model-storage.js and model-setup.mjs. Owner uses an
+  sb_secret key; `npm run model:setup` passed on his real project (8 Dec).
+  **Admin (12b):** property page tab "3D Tour" (`property-tabs.jsx` key `models`, icon faCube) →
+  `components/admin/model-forms.jsx` (`ModelsPane`: add form = .glb file + title + credit + start angle + look-at point;
+  browser checks .glb / ≤ 50 MB / "glTF" magic → `modelUploadTarget` (zod) → XHR PUT with % bar → `attachModel`
+  (server re-checks the file; appended at the end). Each tab = card with the same fields + "Show this tab on the
+  website" switch, Save, ↑ / ↓, Delete (confirm). Messages `?ok=model-added|model-saved|model-deleted` open the tab.
+  Actions `lib/actions/admin/models.js` (admin role; viewer read-only). Camera fields validated against model-viewer
+  syntax (orbit "<angle> <angle> <distance>", target "<x> <y> <z>", "auto" allowed). Deleting a property also deletes
+  its model files (`property.js` deleteProperty). Tested in a browser against a Supabase mock: errors, 3 uploads, reorder,
+  edit error keeps typed values, hide, delete.
+  **Website (12c):** `lib/queries/property.js` adds `models3d` (active tabs, sort order: id, title, src, orbit, target,
+  credit). Property page: section "Explore in 3D" (`div.bg1` + h3, after Play Video, before Map) →
+  `components/property/tour-3d.jsx` (client): ARIA tabs (arrows / Home / End), cover = first banner photo (next/image,
+  lazy) + dark "Explore in 3D" button; on click sets `self.ModelViewerElement = { meshoptDecoderLocation:
+  "data:text/javascript," }` and `import("@google/model-viewer")` (4.4.0 + peer three 0.183.2, pinned) → one
+  `<model-viewer>` (camera-controls, touch-action pan-y, tone-mapping neutral, shadow 0, orbit/target from the tab,
+  fov 35deg when an orbit is set) whose src changes per tab; "Loading …" note, error note, fullscreen button, credits
+  (unique) under the viewer. Styles: `.tour3d*` at the end of `src/styles/site.css` (dark text / white on #1a1a1a;
+  gold only as borders → contrast OK). Checked in a production build: before the click no 3D code or model is
+  downloaded (viewer chunk ~1 MB + .glb only after the click); Lighthouse of a property page with and without the 3D
+  section identical (local test data). Floor models look best with start angle `-20deg 50deg 26m`, look-at
+  `5m 1m -6m` (ground; first floor ~`5m 4m -6m`).
+  **iPhone full screen (8 Dec fix):** iOS browsers (all WebKit) have no Fullscreen API for non-video elements, so the
+  button falls back to "stretched" mode: `.tour3d-stage.is-full` (position fixed, 100dvh, z-index 10000, safe-area
+  insets for the button), `body.tour3d-lock` (no page scroll; also lifts `.properties-details2-area` — theme z-index 1
+  — above the fixed mobile header), Esc / same button closes, icon + aria-label switch. Real API still used where it
+  exists (Android, desktop, iPad), with `webkit*` prefixes and fullscreenchange tracking.
 - **Bug fixed vs the old site:** footer copyright text was #1A1A1A on #1A1A1A (invisible) → white.
 - **Price rule:** `lib/format.js` `priceText` = price label, else "$N", else "Contact Agent" (old site showed "$0").
 - **Links in the database** point at kbrealty.com.au — `siteLink()` makes them relative.
@@ -292,7 +338,7 @@ footer_ctas, best_featured_items, community_sections, community_items, companies
 about_us, what_we_offers, faqs, designations, employees (`designation_id` now a real integer FK), reviews, categories, types,
 amenities, suburbs, properties (+ `search`), property_images (type: banner_slider | mini_slider | video | 360_view |
 floor_plan), employee_property, amenity_property, featured_properties, inspection_times, auction_times, property_inquiries,
-appraisal_requests, maintenance_requests, vault_re_sync_logs, **admin_login_attempts** (Batch 6), **contact_messages** (new in Batch 5: the old contact form saved nothing). Enums: user_role, listing_type, property_status,
+appraisal_requests, maintenance_requests, vault_re_sync_logs, **admin_login_attempts** (Batch 6), **contact_messages** (new in Batch 5: the old contact form saved nothing), **property_models** (Batch 12a: 3D tour tabs). Enums: user_role, listing_type, property_status,
 rental_period, property_image_type, communication_method, sync_status.
 
 Real data (29 Nov 2026 dump): 12 properties (2 sale, 2 rent available, 8 rented), 181 property images (178 banner, 3 video),
@@ -303,6 +349,10 @@ Real data (29 Nov 2026 dump): 12 properties (2 sale, 2 rent available, 8 rented)
 
 | Date | Change | Next |
 | --- | --- | --- |
+| 2026-12-08 | **Fix: 3D full screen on iPhone.** iPhones can't put a non-video element in full screen, so the button now stretches the viewer over the whole screen there (scroll locked, same button closes it). Android / desktop unchanged. Files: tour-3d.jsx, site.css. | Launch |
+| 2026-12-08 | **Batch 12c: 3D tours — website.** "Explore in 3D" on the property page: one tab per 3D model, photo cover + button, viewer (Google model-viewer) downloads only after the click, fullscreen, credit line. Lighthouse unchanged (same scores with and without the section). New packages `@google/model-viewer` 4.4.0 + `three` 0.183.2 → **`npm install`**. No DB change, no new env. | Launch |
+| 2026-12-08 | **Batch 12b: 3D tours — admin.** New "3D Tour" tab on Admin → Properties → (property): upload a .glb straight to Supabase with a % bar, tab title, credit line, optional start view; each tab can be renamed, moved up / down, hidden, deleted. Deleting a property removes its 3D files. Website unchanged. No new packages, no DB change, no new env. | Batch 12c: website "Explore in 3D" |
+| 2026-12-08 | **Batch 12a: 3D tours — foundation.** New table `property_models` (one row per 3D tab of a property) → **`npm run db:push`**. 3D files go to **Supabase Storage** (free): `src/lib/model-storage.js` (one-time upload addresses so big files go straight from the browser, file check, delete, keep-awake ping in the VaultRE cron). `npm run model:setup` creates + tests the bucket; `npm run model:optimize` shrinks models ~3.5× (owner's 3 models already optimized: 11.5 / 11.5 / 9.5 MB → 3.3 / 3.3 / 3.0 MB). `/api/health` shows `models3d`. New env: `SUPABASE_URL`, `SUPABASE_SECRET_KEY`, `SUPABASE_MODELS_BUCKET`. New dev package `@gltf-transform/cli` → **`npm install`**. Website and admin look unchanged. | Batch 12b: admin "3D Tour" tab |
 | 2026-12-01 | **Gold colours back to the old site's** (buttons #AD8844, stickers #C6A96B). Accessibility 96 (white text on gold), performance unchanged. | Launch |
 | 2026-12-01 | **Batch 11b: performance.** Mobile Lighthouse 92–99 (was 81–94) on home, listings, property, about, contact, appraisal, sold, inspection; accessibility 100 and SEO 100 everywhere. Page HTML 758 KB → 286 KB, JavaScript busy time 450 ms → 90 ms, one CSS file, map CSS only on map pages, favicon 32 KB → 2.4 KB. Design unchanged. No new packages. | Launch: GitHub → Vercel → Blob → env → cron-job.org |
 | 2026-12-01 | **Batch 11a: uploads that work on Vercel.** Uploaded files go to **Vercel Blob** (free, no card). Videos upload straight from the browser to Blob — any size, like the old site, with a % progress. Big photos are shrunk in the browser; photos upload one by one. Fix: uploaded videos show on the website. New package: `@vercel/blob` → **`npm install`**. | Batch 11b: mobile performance 100, then launch guide |
@@ -328,3 +378,7 @@ Real data (29 Nov 2026 dump): 12 properties (2 sale, 2 rent available, 8 rented)
 7. ✅ Admin content pages (home sections, about, contact, FAQs, team, reviews, banners, selling/leasing text, offices, company)
 8. ✅ Admin properties (photos, video, agents, amenities), categories/types/suburbs/amenities, inspection & auction times
 9. ✅ Admin inbox (enquiries, appraisals, maintenance, contact messages), users · 10. ✅ VaultRE sync (cron) + logs · 11. Launch
+12. 3D tours: ✅ 12a storage foundation (Supabase, table, optimizer) · ✅ 12b admin "3D Tour" tab on the property page (add
+    tab = title + .glb straight to Supabase with %, rename, order, show/hide, start view, credit, delete; deleting a
+    property deletes its files) · 12c website: "Explore in 3D" section with one tab per floor, photo cover, viewer loads
+    only on click (Lighthouse unchanged), fullscreen, credits; Lighthouse re-check — ✅ 12c done

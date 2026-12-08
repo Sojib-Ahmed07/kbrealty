@@ -6,6 +6,10 @@
 // (Google <model-viewer> + three.js, ~1 MB) and the model are downloaded after the click, so Lighthouse doesn't change.
 // Models are optimized with meshopt (npm run model:optimize); model-viewer has the decoder built in and only needs a
 // script address to "load" first — a tiny data: URL, so nothing comes from a CDN.
+//
+// Full screen: browsers with the Fullscreen API (Android, desktop, iPad) use it. iPhones (Safari, Chrome and every other
+// iOS browser — they all use Apple's WebKit) only allow real full screen for videos, so there the viewer is stretched
+// over the whole window instead (class "is-full"), page scrolling is locked, and the same button / Esc closes it.
 import { useEffect, useRef, useState } from "react";
 
 const MESHOPT = "data:text/javascript,";
@@ -24,6 +28,11 @@ const CubeIcon = () => (
         <path fill="currentColor" d="M12 1 2.5 6.5v11L12 23l9.5-5.5v-11L12 1Zm0 2.3 7.1 4.1L12 11.5 4.9 7.4 12 3.3ZM4.5 9.1l6.5 3.8v7.5l-6.5-3.8V9.1Zm8.5 11.3v-7.5l6.5-3.8v7.5L13 20.4Z" />
     </svg>
 );
+const ExitIcon = () => (
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+        <path fill="currentColor" d="M8 3h2v7H3V8h5V3Zm6 0h2v5h5v2h-7V3ZM3 14h7v7H8v-5H3v-2Zm11 0h7v2h-5v5h-2v-7Z" />
+    </svg>
+);
 const FullIcon = () => (
     <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
         <path fill="currentColor" d="M3 3h7v2H5v5H3V3Zm11 0h7v7h-2V5h-5V3ZM3 14h2v5h5v2H3v-7Zm16 0h2v7h-7v-2h5v-5Z" />
@@ -38,6 +47,8 @@ export default function Tour3D({ title, models, cover }) {
     const [stage, setStage] = useState("cover"); // cover → loading-lib → viewer | error
     const [loaded, setLoaded] = useState(false);
     const [failed, setFailed] = useState(false);
+    const [full, setFull] = useState(false); // true while in full screen (real or stretched)
+    const [stretched, setStretched] = useState(false); // iPhone fallback
     const wrap = useRef(null);
     const viewer = useRef(null);
     const tabs = useRef([]);
@@ -81,11 +92,57 @@ export default function Tour3D({ title, models, cover }) {
         e.preventDefault();
         choose(k, true);
     }
-    function fullscreen() {
+    // real full screen: keep the button icon in step (also when the visitor leaves with Esc / back gesture)
+    useEffect(() => {
+        const sync = () => setFull(Boolean(document.fullscreenElement || document.webkitFullscreenElement) || stretched);
+        document.addEventListener("fullscreenchange", sync);
+        document.addEventListener("webkitfullscreenchange", sync);
+        return () => {
+            document.removeEventListener("fullscreenchange", sync);
+            document.removeEventListener("webkitfullscreenchange", sync);
+        };
+    }, [stretched]);
+
+    // iPhone fallback: lock page scroll while stretched, Esc closes
+    useEffect(() => {
+        if (!stretched) return;
+        const html = document.documentElement;
+        const before = html.style.overflow;
+        html.style.overflow = "hidden";
+        document.body.classList.add("tour3d-lock");
+        const onKey = (e) => e.key === "Escape" && closeStretched();
+        document.addEventListener("keydown", onKey);
+        return () => {
+            html.style.overflow = before;
+            document.body.classList.remove("tour3d-lock");
+            document.removeEventListener("keydown", onKey);
+        };
+    }, [stretched]);
+
+    function closeStretched() {
+        setStretched(false);
+        setFull(false);
+    }
+
+    async function fullscreen() {
         const el = wrap.current;
         if (!el) return;
-        if (document.fullscreenElement) document.exitFullscreen?.();
-        else (el.requestFullscreen || el.webkitRequestFullscreen)?.call(el);
+        if (stretched) return closeStretched();
+        if (document.fullscreenElement || document.webkitFullscreenElement) {
+            (document.exitFullscreen || document.webkitExitFullscreen)?.call(document);
+            return;
+        }
+        const enter = el.requestFullscreen || el.webkitRequestFullscreen;
+        if (enter && (document.fullscreenEnabled || document.webkitFullscreenEnabled)) {
+            try {
+                await enter.call(el);
+                return;
+            } catch {
+                // refused → fall back to stretching below
+            }
+        }
+        setStretched(true);
+        setFull(true);
     }
 
     const credits = [...new Set(models.map((x) => x.credit).filter(Boolean))];
@@ -114,7 +171,7 @@ export default function Tour3D({ title, models, cover }) {
             ) : null}
 
             <div
-                className="tour3d-stage"
+                className={`tour3d-stage${stretched ? " is-full" : ""}`}
                 id="tour3d-panel"
                 ref={wrap}
                 {...(models.length > 1 ? { role: "tabpanel", "aria-labelledby": `tour3d-tab-${m.id}` } : {})}
@@ -149,8 +206,8 @@ export default function Tour3D({ title, models, cover }) {
                                 This 3D model could not be loaded. Please try again later.
                             </p>
                         ) : null}
-                        <button type="button" className="tour3d-full" onClick={fullscreen} aria-label="Full screen 3D view">
-                            <FullIcon />
+                        <button type="button" className="tour3d-full" onClick={fullscreen} aria-label={full ? "Exit full screen" : "Full screen 3D view"}>
+                            {full ? <ExitIcon /> : <FullIcon />}
                         </button>
                     </>
                 ) : (
